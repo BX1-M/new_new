@@ -1,0 +1,1762 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تعلم البرمجة بلغة بايثون | أكاديمية الأمن السيبراني المتقدم</title>
+    <meta name="description" content="دورة متكاملة لتعلم البرمجة بلغة بايثون من الصفر حتى الاحتراف مع تطبيقات في الأمن السيبراني">
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <!-- Animate.css -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <!-- Highlight.js for code syntax highlighting -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.7.0/styles/atom-one-dark.min.css">
+    <style>
+        :root {
+            --primary-color: #2563EB;
+            --primary-dark: #1E40AF;
+            --secondary-color: #10B981;
+            --secondary-dark: #059669;
+            --dark-color: #1E293B;
+            --darker-color: #0F172A;
+            --light-color: #F8FAFC;
+            --cyber-green: #00FF8F;
+            --cyber-blue: #00D1FF;
+            --cyber-purple: #8A2BE2;
+            --cyber-orange: #FF7D33;
+            --python-blue: #3776AB;
+            --python-yellow: #FFD43B;
+        }
+        
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: var(--light-color);
+            color: var(--dark-color);
+            line-height: 1.8;
+        }
+        
+        /* Navbar */
+        .navbar {
+            background: linear-gradient(135deg, var(--darker-color) 0%, var(--dark-color) 100%);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.2);
+            padding: 1rem 0;
+            transition: all 0.3s ease;
+        }
+        
+        .navbar.scrolled {
+            padding: 0.5rem 0;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+        
+        .navbar-brand {
+            font-weight: 800;
+            font-size: 1.6rem;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(90deg, var(--cyber-green), var(--cyber-blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-fill-color: transparent;
+        }
+        
+        .navbar-brand i {
+            margin-left: 0.5rem;
+            font-size: 1.8rem;
+        }
+        
+        .nav-link {
+            font-weight: 600;
+            margin: 0 0.75rem;
+            position: relative;
+            padding: 0.5rem 0;
+            color: rgba(255, 255, 255, 0.9);
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--cyber-green), var(--cyber-blue));
+            transition: width 0.3s ease;
+            border-radius: 3px;
+        }
+        
+        .nav-link:hover,
+        .nav-link:focus {
+            color: white;
+        }
+        
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 100%;
+            left: 0;
+        }
+        
+        .btn-outline-cyber {
+            border: 2px solid var(--cyber-green);
+            color: var(--cyber-green);
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-outline-cyber:hover {
+            background: var(--cyber-green);
+            color: var(--darker-color);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 255, 143, 0.3);
+        }
+        
+        /* Python Hero Section */
+        .python-hero {
+            background: linear-gradient(135deg, rgba(30, 41, 59, 0.95) 0%, rgba(15, 23, 42, 0.98) 100%), 
+                        url('image/pythone') no-repeat center center;
+            background-size: cover;
+            color: white;
+            padding: 8rem 0 5rem;
+            position: relative;
+            overflow: hidden;
+            clip-path: polygon(0 0, 100% 0, 100% 95%, 0 100%);
+            margin-bottom: -5rem;
+        }
+        
+        .python-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,0 L100,0 L100,100 L0,100 Z" fill="none" stroke="%233776AB" stroke-width="0.5" stroke-dasharray="5,5" /></svg>');
+            opacity: 0.15;
+            pointer-events: none;
+        }
+        
+        .python-hero-title {
+            font-size: 3.5rem;
+            font-weight: 900;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(90deg, var(--python-yellow), var(--python-blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-fill-color: transparent;
+            line-height: 1.2;
+            text-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .python-hero-subtitle {
+            font-size: 1.3rem;
+            opacity: 0.9;
+            margin-bottom: 2.5rem;
+            max-width: 700px;
+        }
+        
+        .python-breadcrumb {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 0.75rem 1.5rem;
+            border-radius: 50px;
+            display: inline-flex;
+            align-items: center;
+            margin-bottom: 2rem;
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .python-breadcrumb a {
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            font-weight: 500;
+        }
+        
+        .python-breadcrumb a:hover {
+            color: var(--python-yellow);
+            transform: translateX(-3px);
+        }
+        
+        .python-breadcrumb .separator {
+            margin: 0 0.75rem;
+            opacity: 0.6;
+            color: rgba(255, 255, 255, 0.5);
+        }
+        
+        .hero-cta {
+            display: flex;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        
+        .btn-hero {
+            padding: 0.9rem 2rem;
+            border-radius: 50px;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            font-size: 1.05rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .btn-hero i {
+            margin-left: 0.75rem;
+            font-size: 1.1rem;
+        }
+        
+        .btn-primary-hero {
+            background: linear-gradient(135deg, var(--python-yellow), var(--python-blue));
+            color: var(--darker-color);
+            border: none;
+        }
+        
+        .btn-primary-hero:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(55, 118, 171, 0.4);
+            color: var(--darker-color);
+        }
+        
+        .btn-outline-hero {
+            border: 2px solid var(--python-blue);
+            color: var(--python-blue);
+            background: transparent;
+        }
+        
+        .btn-outline-hero:hover {
+            background: rgba(55, 118, 171, 0.1);
+            color: var(--python-blue);
+            transform: translateY(-5px);
+        }
+        
+        /* Python Content */
+        .python-content {
+            padding: 6rem 0 4rem;
+            position: relative;
+        }
+        
+        .python-content::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: radial-gradient(rgba(55, 118, 171, 0.05) 1px, transparent 1px);
+            background-size: 20px 20px;
+            opacity: 0.3;
+            pointer-events: none;
+            z-index: -1;
+        }
+        
+        .python-sidebar {
+            position: sticky;
+            top: 120px;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.08);
+            padding: 2rem;
+            height: fit-content;
+            border: 1px solid rgba(0, 0, 0, 0.03);
+            transition: all 0.3s ease;
+        }
+        
+        .python-sidebar:hover {
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.12);
+            transform: translateY(-5px);
+        }
+        
+        .sidebar-title {
+            font-size: 1.35rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            color: var(--python-blue);
+            display: flex;
+            align-items: center;
+            position: relative;
+            padding-bottom: 0.75rem;
+        }
+        
+        .sidebar-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 60px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--python-yellow), var(--python-blue));
+            border-radius: 2px;
+        }
+        
+        .sidebar-title i {
+            margin-left: 0.75rem;
+            font-size: 1.2rem;
+        }
+        
+        .sidebar-menu {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        
+        .sidebar-menu li {
+            margin-bottom: 0.75rem;
+            position: relative;
+        }
+        
+        .sidebar-menu a {
+            display: flex;
+            align-items: center;
+            padding: 0.9rem 1.25rem;
+            border-radius: 10px;
+            color: var(--dark-color);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            background: rgba(248, 250, 252, 0.5);
+            border: 1px solid rgba(0, 0, 0, 0.03);
+        }
+        
+        .sidebar-menu a:hover,
+        .sidebar-menu a.active {
+            background: linear-gradient(90deg, rgba(55, 118, 171, 0.1) 0%, rgba(255, 212, 59, 0.1) 100%);
+            color: var(--python-blue);
+            border-color: rgba(55, 118, 171, 0.2);
+            transform: translateX(-5px);
+        }
+        
+        .sidebar-menu a.active {
+            box-shadow: 3px 0 0 0 var(--python-blue) inset;
+        }
+        
+        .sidebar-menu a i {
+            margin-left: 0.75rem;
+            font-size: 0.9rem;
+            color: var(--python-blue);
+        }
+        
+        .sidebar-menu a.active i {
+            color: var(--python-yellow);
+        }
+        
+        .progress-container {
+            background: rgba(248, 250, 252, 0.8);
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin-top: 2rem;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+        
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--dark-color);
+        }
+        
+        .progress {
+            height: 12px;
+            border-radius: 6px;
+            background: rgba(55, 118, 171, 0.1);
+            overflow: visible;
+        }
+        
+        .progress-bar {
+            background: linear-gradient(90deg, var(--python-yellow), var(--python-blue));
+            border-radius: 6px;
+            position: relative;
+            overflow: visible;
+            transition: width 1s ease-in-out;
+        }
+        
+        .progress-bar::after {
+            content: attr(aria-valuenow)'%';
+            position: absolute;
+            left: -40px;
+            top: -30px;
+            background: var(--python-blue);
+            color: white;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+        
+        .progress-bar::before {
+            content: '';
+            position: absolute;
+            left: -10px;
+            top: -6px;
+            width: 20px;
+            height: 20px;
+            background: var(--python-blue);
+            transform: rotate(45deg);
+            z-index: -1;
+        }
+        
+        .certificate-btn {
+            background: linear-gradient(135deg, var(--cyber-purple), var(--python-blue));
+            color: white;
+            border: none;
+            padding: 1rem;
+            border-radius: 10px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 1.5rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(138, 43, 226, 0.3);
+            width: 100%;
+        }
+        
+        .certificate-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(138, 43, 226, 0.4);
+            color: white;
+        }
+        
+        .certificate-btn i {
+            margin-left: 0.75rem;
+            font-size: 1.2rem;
+        }
+        
+        .python-main {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.08);
+            padding: 3rem;
+            border: 1px solid rgba(0, 0, 0, 0.03);
+            transition: all 0.3s ease;
+        }
+        
+        .python-main:hover {
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.12);
+        }
+        
+        .python-section {
+            margin-bottom: 4rem;
+        }
+        
+        .python-section-title {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 2rem;
+            color: var(--dark-color);
+            position: relative;
+            padding-bottom: 1rem;
+            line-height: 1.3;
+        }
+        
+        .python-section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 100px;
+            height: 5px;
+            background: linear-gradient(90deg, var(--python-yellow), var(--python-blue));
+            border-radius: 3px;
+        }
+        
+        .python-card {
+            background: linear-gradient(135deg, rgba(248, 250, 252, 0.8) 0%, rgba(255, 255, 255, 1) 100%);
+            border-radius: 14px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border-right: 5px solid var(--python-blue);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+            border-left: none;
+        }
+        
+        .python-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+        }
+        
+        .python-card.important {
+            border-right-color: var(--cyber-orange);
+            background: linear-gradient(135deg, rgba(255, 237, 230, 0.8) 0%, rgba(255, 255, 255, 1) 100%);
+        }
+        
+        .python-card.important .python-card-title {
+            color: var(--cyber-orange);
+        }
+        
+        .python-card-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1.25rem;
+            color: var(--python-blue);
+            display: flex;
+            align-items: center;
+        }
+        
+        .python-card-title i {
+            margin-left: 0.75rem;
+            font-size: 1.3rem;
+        }
+        
+        /* Code blocks styling */
+        .code-block {
+            background: #282c34;
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin: 2rem 0;
+            overflow-x: auto;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            position: relative;
+        }
+        
+        .code-block pre {
+            margin: 0;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            direction: ltr;
+            text-align: left;
+        }
+        
+        .code-block code {
+            font-family: 'Courier New', Courier, monospace;
+            color: #abb2bf;
+        }
+        
+        .code-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            color: white;
+            font-weight: 600;
+        }
+        
+        .code-language {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 0.25rem 0.75rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+        }
+        
+        .copy-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.85rem;
+        }
+        
+        .copy-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+        
+        .code-output {
+            background: #1e1e1e;
+            color: #d4d4d4;
+            border-radius: 8px;
+            padding: 1rem;
+            margin-top: 1rem;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.9rem;
+            line-height: 1.6;
+            border-left: 4px solid var(--python-blue);
+        }
+        
+        .code-output-title {
+            color: #9cdcfe;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+        
+        /* Python concepts styling */
+        .python-concept {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            padding: 2rem;
+            position: relative;
+            border: 1px solid rgba(0, 0, 0, 0.03);
+            transition: all 0.3s ease;
+            overflow: hidden;
+            margin-bottom: 2rem;
+        }
+        
+        .python-concept::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 5px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--python-yellow), var(--python-blue));
+        }
+        
+        .python-concept:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        }
+        
+        .python-concept-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.25rem;
+        }
+        
+        .python-concept-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--python-blue), var(--python-yellow));
+            color: var(--darker-color);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 1.3rem;
+            flex-shrink: 0;
+            box-shadow: 0 5px 15px rgba(55, 118, 171, 0.3);
+        }
+        
+        .python-concept-name {
+            font-weight: 800;
+            font-size: 1.3rem;
+            color: var(--dark-color);
+            flex-grow: 1;
+            margin-right: 1.5rem;
+        }
+        
+        .python-concept-desc {
+            color: var(--dark-color);
+            opacity: 0.9;
+            line-height: 1.9;
+        }
+        
+        .python-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin: 2.5rem 0;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        }
+        
+        .python-table th {
+            background: linear-gradient(135deg, var(--python-blue), var(--cyber-purple));
+            color: white;
+            padding: 1.25rem;
+            text-align: right;
+            font-weight: 700;
+            border: none;
+        }
+        
+        .python-table td {
+            padding: 1.25rem;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+            background: white;
+            transition: all 0.3s ease;
+        }
+        
+        .python-table tr:last-child td {
+            border-bottom: none;
+        }
+        
+        .python-table tr:nth-child(even) td {
+            background: rgba(248, 250, 252, 0.7);
+        }
+        
+        .python-table tr:hover td {
+            background: rgba(55, 118, 171, 0.05);
+            transform: scale(1.01);
+        }
+        
+        .python-img {
+            width: 100%;
+            border-radius: 16px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+            margin: 2.5rem 0;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+        
+        .python-img:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+        }
+        
+        .python-img-caption {
+            text-align: center;
+            font-size: 0.9rem;
+            color: rgba(30, 41, 59, 0.7);
+            margin-top: -1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .python-video {
+            width: 100%;
+            border-radius: 16px;
+            overflow: hidden;
+            margin: 2.5rem 0;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            background: var(--darker-color);
+        }
+        
+        .python-video:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+        }
+        
+        .python-video iframe {
+            width: 100%;
+            height: 500px;
+            border: none;
+            display: block;
+        }
+        
+        .python-list {
+            list-style-type: none;
+            padding: 0;
+            margin: 1.5rem 0;
+        }
+        
+        .python-list li {
+            padding: 0.75rem 0;
+            padding-right: 2rem;
+            position: relative;
+            border-bottom: 1px dashed rgba(0, 0, 0, 0.1);
+        }
+        
+        .python-list li::before {
+            content: '\f00c';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            position: absolute;
+            right: 0;
+            top: 0.75rem;
+            color: var(--python-blue);
+        }
+        
+        .python-actions {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(0, 0, 0, 0.05);
+        }
+        
+        .btn-python {
+            padding: 1rem 2rem;
+            border-radius: 12px;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            font-size: 1.05rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .btn-python i {
+            margin-left: 0.75rem;
+            font-size: 1.1rem;
+        }
+        
+        .btn-prev {
+            background: rgba(55, 118, 171, 0.1);
+            color: var(--python-blue);
+        }
+        
+        .btn-prev:hover {
+            background: rgba(55, 118, 171, 0.2);
+            transform: translateX(-5px);
+        }
+        
+        .btn-next {
+            background: linear-gradient(135deg, var(--python-blue), var(--cyber-purple));
+            color: white;
+        }
+        
+        .btn-next:hover {
+            background: linear-gradient(135deg, var(--primary-dark), var(--cyber-purple));
+            transform: translateX(5px);
+        }
+        
+        /* Tooltip */
+        .tooltip-inner {
+            background: var(--darker-color);
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            font-family: 'Tajawal', sans-serif;
+        }
+        
+        .bs-tooltip-auto[data-popper-placement^=top] .tooltip-arrow::before, 
+        .bs-tooltip-top .tooltip-arrow::before {
+            border-top-color: var(--darker-color);
+        }
+        
+        /* Floating Action Button */
+        .fab {
+            position: fixed;
+            bottom: 2rem;
+            left: 2rem;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--python-yellow), var(--python-blue));
+            color: var(--darker-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            box-shadow: 0 10px 30px rgba(55, 118, 171, 0.3);
+            z-index: 1000;
+            transition: all 0.3s ease;
+            border: none;
+        }
+        
+        .fab:hover {
+            transform: translateY(-5px) scale(1.1);
+            box-shadow: 0 15px 40px rgba(55, 118, 171, 0.4);
+            color: var(--darker-color);
+        }
+        
+        /* Python specific styles */
+        .python-keyword {
+            color: #569cd6;
+            font-weight: bold;
+        }
+        
+        .python-string {
+            color: #ce9178;
+        }
+        
+        .python-comment {
+            color: #6a9955;
+            font-style: italic;
+        }
+        
+        .python-number {
+            color: #b5cea8;
+        }
+        
+        .python-function {
+            color: #dcdcaa;
+        }
+        
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .python-hero-title {
+                font-size: 3rem;
+            }
+            
+            .python-sidebar {
+                padding: 1.5rem;
+            }
+        }
+        
+        @media (max-width: 992px) {
+            .python-hero {
+                padding: 7rem 0 4rem;
+                clip-path: polygon(0 0, 100% 0, 100% 97%, 0 100%);
+                margin-bottom: -3rem;
+            }
+            
+            .python-hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .python-sidebar {
+                margin-bottom: 2rem;
+                position: static;
+            }
+            
+            .python-video iframe {
+                height: 400px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .python-hero {
+                padding: 6rem 0 3rem;
+                text-align: center;
+            }
+            
+            .python-hero-title {
+                font-size: 2.2rem;
+            }
+            
+            .python-hero-subtitle {
+                margin-left: auto;
+                margin-right: auto;
+            }
+            
+            .hero-cta {
+                justify-content: center;
+            }
+            
+            .python-section-title {
+                font-size: 1.7rem;
+            }
+            
+            .python-main {
+                padding: 2rem;
+            }
+            
+            .python-video iframe {
+                height: 350px;
+            }
+            
+            .python-actions {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .btn-python {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .python-hero-title {
+                font-size: 1.9rem;
+            }
+            
+            .python-hero-subtitle {
+                font-size: 1.1rem;
+            }
+            
+            .python-breadcrumb {
+                padding: 0.5rem 1rem;
+                font-size: 0.9rem;
+            }
+            
+            .python-section-title {
+                font-size: 1.5rem;
+            }
+            
+            .python-card {
+                padding: 1.5rem;
+            }
+            
+            .python-card-title {
+                font-size: 1.3rem;
+            }
+            
+            .python-concept-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .python-concept-icon {
+                margin-bottom: 1rem;
+            }
+            
+            .python-video iframe {
+                height: 250px;
+            }
+            
+            .fab {
+                width: 50px;
+                height: 50px;
+                font-size: 1.2rem;
+                bottom: 1.5rem;
+                left: 1.5rem;
+            }
+        }
+        
+        /* Animations */
+        .animate-float {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+        
+        .animate-pulse {
+            animation: pulse 2s ease infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        .python-hero {
+    position: relative;
+    overflow: hidden;
+    height: 60vh; /* أو أي ارتفاع مناسب */
+    color: white;
+}
+
+.hero-video-bg {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    min-width: 100%;
+    min-height: 100%;
+    width: auto;
+    height: auto;
+    z-index: -2;
+    transform: translate(-50%, -50%);
+    object-fit: cover;
+}
+
+.video-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, rgba(30, 41, 59, 0.7), rgba(15, 23, 42, 0.8));
+    z-index: -1;
+}
+
+    </style>
+</head>
+<body>
+    <!-- شريط التنقل -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-shield-alt"></i>أكاديمية الأمن السيبراني
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html"><i class="fas fa-home"></i> الرئيسية</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="Networking.html"><i class="fas fa-network-wired"></i> الشبكات</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="python.html"><i class="fab fa-python"></i> البرمجة</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="kali.html"><i class="fab fa-linux"></i> كالي لينكس</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="syber.html"><i class="fas fa-lock"></i> الأمن السيبراني</a>
+                    </li>
+                    <li class="nav-item d-lg-none mt-2">
+                        <a href="login.html" class="btn btn-outline-cyber w-100"><i class="fas fa-sign-in-alt"></i> تسجيل الدخول</a>
+                    </li>
+                </ul>
+                <div class="d-flex ms-3 d-none d-lg-block">
+                    <a href="login.html" class="btn btn-outline-cyber"><i class="fas fa-sign-in-alt"></i> تسجيل الدخول</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- قسم البطل -->
+<section class="python-hero">
+    <!-- فيديو الخلفية -->
+    <video class="hero-video-bg" autoplay muted loop playsinline>
+        <source src="video/gettyimages-1226413184-640_adpp.mp4" type="video/mp4">
+        المتصفح لا يدعم تشغيل الفيديو.
+    </video>
+
+    <!-- طبقة التعتيم فوق الفيديو -->
+    <div class="video-overlay"></div>
+
+    <!-- المحتوى فوق الفيديو -->
+    <div class="container">
+        <div class="python-breadcrumb animate__animated animate__fadeIn">
+            <a href="index.html"><i class="fas fa-home"></i> الرئيسية</a>
+            <span class="separator"><i class="fas fa-chevron-left"></i></span>
+            <a href="courses.html"><i class="fas fa-graduation-cap"></i> المسارات التعليمية</a>
+            <span class="separator"><i class="fas fa-chevron-left"></i></span>
+            <a href="#"><i class="fab fa-python"></i> البرمجة بلغة بايثون</a>
+        </div>
+        <h1 class="python-hero-title animate__animated animate__fadeInUp">
+            تعلم البرمجة بلغة بايثون من الصفر
+        </h1>
+        <p class="python-hero-subtitle animate__animated animate__fadeInUp animate__delay-1s">
+            بايثون هي لغة البرمجة الأكثر طلباً في سوق العمل حالياً. في هذه الدورة ستتعلم أساسيات البرمجة بلغة بايثون وتطبيقاتها في الأمن السيبراني، تحليل البيانات، الذكاء الاصطناعي وغيرها من المجالات.
+        </p>
+        <div class="hero-cta animate__animated animate__fadeInUp animate__delay-2s">
+            <a href="#course-content" class="btn btn-primary-hero">
+                <i class="fas fa-play"></i> ابدأ التعلم الآن
+            </a>
+            <a href="#course-features" class="btn btn-outline-hero">
+                <i class="fas fa-info-circle"></i> مميزات الدورة
+            </a>
+        </div>
+    </div>
+</section>
+
+
+    <!-- محتوى بايثون -->
+    <section class="python-content" id="course-content">
+        <div class="container">
+            <div class="row">
+                <!-- القائمة الجانبية -->
+                <div class="col-lg-3">
+                    <div class="python-sidebar" data-aos="fade-up">
+                        <h3 class="sidebar-title"><i class="fas fa-list-ul"></i> محتويات الدورة</h3>
+                        <ul class="sidebar-menu">
+                            <li><a href="#" class="active"><i class="fas fa-play-circle"></i> مقدمة في بايثون</a></li>
+                            <li><a href="#"><i class="fas fa-code"></i> أساسيات البرمجة</a></li>
+                            <li><a href="#"><i class="fas fa-project-diagram"></i> هياكل البيانات</a></li>
+                            <li><a href="#"><i class="fas fa-cogs"></i> الدوال والوحدات</a></li>
+                            <li><a href="#"><i class="fas fa-file-alt"></i> التعامل مع الملفات</a></li>
+                            <li><a href="#"><i class="fas fa-bug"></i> معالجة الأخطاء</a></li>
+                            <li><a href="#"><i class="fas fa-shield-alt"></i> بايثون والأمن السيبراني</a></li>
+                            <li><a href="#"><i class="fas fa-tasks"></i> مشاريع عملية</a></li>
+                        </ul>
+                        
+                        <div class="progress-container" data-aos="fade-up" data-aos-delay="100">
+                            <h3 class="sidebar-title"><i class="fas fa-chart-line"></i> تقدمك</h3>
+                            <div class="progress-label">
+                                <span>إتمام الدورة</span>
+                                <span>15%</span>
+                            </div>
+                            <div class="progress mb-3">
+                                <div class="progress-bar" role="progressbar" style="width: 15%;" aria-valuenow="15" aria-valuemin="0" aria-valuemax="100"></div>
+                            </div>
+                            
+                            <button class="certificate-btn" data-bs-toggle="tooltip" data-bs-placement="top" title="ستصبح الشهادة متاحة بعد إتمام 100% من الدورة">
+                                <i class="fas fa-certificate"></i> شهادة الإنجاز
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="python-sidebar mt-4" data-aos="fade-up" data-aos-delay="200" id="course-features">
+                        <h3 class="sidebar-title"><i class="fas fa-star"></i> مميزات الدورة</h3>
+                        <ul class="sidebar-menu">
+                            <li><a href="#"><i class="fas fa-video"></i> 20 ساعة فيديو تعليمي</a></li>
+                            <li><a href="#"><i class="fas fa-file-alt"></i> 70 تمرين برمجي</a></li>
+                            <li><a href="#"><i class="fas fa-laptop-code"></i> 10 مشاريع عملية</a></li>
+                            <li><a href="#"><i class="fas fa-mobile-alt"></i> متاح على جميع الأجهزة</a></li>
+                            <li><a href="#"><i class="fas fa-infinity"></i> وصول مدى الحياة</a></li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- المحتوى الرئيسي -->
+                <div class="col-lg-9">
+                    <div class="python-main" data-aos="fade-up" data-aos-delay="300">
+                        <!-- مقدمة في بايثون -->
+                        <div class="python-section">
+                            <h2 class="python-section-title">مقدمة في لغة بايثون</h2>
+                            <p>بايثون هي لغة برمجة عالية المستوى، سهلة التعلم وقوية في نفس الوقت. تتميز ببساطة تركيبها وسهولة قراءتها مما يجعلها مثالية للمبتدئين في عالم البرمجة. في الوقت نفسه، تستخدم بايثون في تطبيقات متقدمة مثل الذكاء الاصطناعي، تحليل البيانات، والأمن السيبراني.</p>
+                            
+                            <div class="python-card">
+                                <h3 class="python-card-title"><i class="fas fa-question-circle"></i> لماذا نتعلم بايثون؟</h3>
+                                <p>بايثون هي واحدة من أكثر لغات البرمجة شعبية وطلبا في سوق العمل للأسباب التالية:</p>
+                                
+                                <div class="row mt-4">
+                                    <div class="col-md-6 mb-3">
+                                        <div class="d-flex">
+                                            <div class="me-3 text-primary">
+                                                <i class="fas fa-bolt fa-2x"></i>
+                                            </div>
+                                            <div>
+                                                <h5>سهلة التعلم</h5>
+                                                <p class="text-muted">تركيبة بايثون قريبة من اللغة الإنجليزية مما يجعلها مثالية للمبتدئين.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <div class="d-flex">
+                                            <div class="me-3 text-primary">
+                                                <i class="fas fa-project-diagram fa-2x"></i>
+                                            </div>
+                                            <div>
+                                                <h5>متعددة الاستخدامات</h5>
+                                                <p class="text-muted">تستخدم في تطوير الويب، الذكاء الاصطناعي، تحليل البيانات، الأمن السيبراني وغيرها.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <div class="d-flex">
+                                            <div class="me-3 text-primary">
+                                                <i class="fas fa-boxes fa-2x"></i>
+                                            </div>
+                                            <div>
+                                                <h5>مكتبات ضخمة</h5>
+                                                <p class="text-muted">تضم آلاف المكتبات الجاهزة التي تغني عن كتابة الأكواد من الصفر.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <div class="d-flex">
+                                            <div class="me-3 text-primary">
+                                                <i class="fas fa-briefcase fa-2x"></i>
+                                            </div>
+                                            <div>
+                                                <h5>طلب سوق العمل</h5>
+                                                <p class="text-muted">واحدة من أكثر المهارات المطلوبة في وظائف التقنية حالياً.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="python-card important">
+                                <h3 class="python-card-title"><i class="fas fa-laptop-code"></i> تثبيت بايثون وإعداد البيئة البرمجية</h3>
+                                <p>قبل البدء في كتابة الأكواد، نحتاج إلى إعداد بيئة العمل البرمجية:</p>
+                                
+                                <ol class="mt-3">
+                                    <li><strong>تنزيل بايثون:</strong> اذهب إلى الموقع الرسمي <a href="https://www.python.org/downloads/" target="_blank">python.org/downloads</a> ونزّل أحدث نسخة</li>
+                                    <li><strong>تثبيت بايثون:</strong> شغّل الملف الذي تم تنزيله واتبع خطوات التثبيت مع التأكد من اختيار "Add Python to PATH"</li>
+                                    <li><strong>اختبار التثبيت:</strong> افتح موجه الأوامر (CMD) واكتب <code>python --version</code> لتأكيد نجاح التثبيت</li>
+                                    <li><strong>اختيار محرر الأكواد:</strong> يمكنك استخدام VS Code، PyCharm، أو أي محرر نصوص متقدم</li>
+                                </ol>
+                                
+                                <div class="code-block mt-4">
+                                    <div class="code-header">
+                                        <span class="code-language">Terminal</span>
+                                        <button class="copy-btn">نسخ الكود</button>
+                                    </div>
+                                    <pre><code class="language-bash"># لفحص إصدار بايثون المثبت
+python --version
+
+# لتشغيل مترجم بايثون التفاعلي
+python
+
+# لتشغيل ملف بايثون
+python filename.py</code></pre>
+                                </div>
+                            </div>
+                            
+                            <img src="image/pythonecal.webp" alt="لغة برمجة بايثون" class="python-img animate-float">
+                            <p class="python-img-caption">بايثون - لغة البرمجة الأكثر شعبية في العالم</p>
+                            
+                            <h3 class="mt-4">مقارنة بين بايثون ولغات البرمجة الأخرى:</h3>
+                            <div class="table-responsive">
+                                <table class="python-table">
+                                    <thead>
+                                        <tr>
+                                            <th>المعيار</th>
+                                            <th>بايثون</th>
+                                            <th>جافا</th>
+                                            <th>C++</th>
+                                            <th>جافا سكريبت</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>سهولة التعلم</td>
+                                            <td>سهلة جداً</td>
+                                            <td>متوسطة</td>
+                                            <td>صعبة</td>
+                                            <td>سهلة</td>
+                                        </tr>
+                                        <tr>
+                                            <td>سرعة التنفيذ</td>
+                                            <td>متوسطة</td>
+                                            <td>سريعة</td>
+                                            <td>سريعة جداً</td>
+                                            <td>متوسطة</td>
+                                        </tr>
+                                        <tr>
+                                            <td>مجالات الاستخدام</td>
+                                            <td>متعددة</td>
+                                            <td>تطبيقات سطح المكتب والويب</td>
+                                            <td>أنظمة التشغيل والألعاب</td>
+                                            <td>تطوير الويب</td>
+                                        </tr>
+                                        <tr>
+                                            <td>الطلب في سوق العمل</td>
+                                            <td>مرتفع جداً</td>
+                                            <td>مرتفع</td>
+                                            <td>مرتفع</td>
+                                            <td>مرتفع جداً</td>
+                                        </tr>
+                                        <tr>
+                                            <td>المكتبات المتاحة</td>
+                                            <td>واسعة جداً</td>
+                                            <td>واسعة</td>
+                                            <td>متوسطة</td>
+                                            <td>واسعة</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        
+                        <!-- أساسيات البرمجة -->
+                        <div class="python-section">
+                            <h2 class="python-section-title">أساسيات البرمجة بلغة بايثون</h2>
+                            <p>في هذا القسم سنتعلم الأساسيات التي تحتاجها لبدء كتابة برامجك الأولى بلغة بايثون. هذه المفاهيم تشكل اللبنات الأساسية لأي برنامج ستكتبه في المستقبل.</p>
+                            
+                            <div class="python-concept">
+                                <div class="python-concept-header">
+                                    <div class="python-concept-icon">
+                                        <i class="fas fa-terminal"></i>
+                                    </div>
+                                    <div class="python-concept-name">المتغيرات وأنواع البيانات</div>
+                                </div>
+                                <p class="python-concept-desc">
+                                    المتغيرات هي أماكن في الذاكرة نحتفظ فيها بالبيانات. في بايثون لا نحتاج إلى تعريف نوع المتغير مسبقاً، حيث يتم تحديد النوع تلقائياً عند إسناد القيمة.
+                                </p>
+                                
+                                <div class="code-block mt-3">
+                                    <div class="code-header">
+                                        <span class="code-language">Python</span>
+                                        <button class="copy-btn">نسخ الكود</button>
+                                    </div>
+                                    <pre><code class="language-python"># تعريف المتغيرات
+name = "أحمد"  # نصي (String)
+age = 25       # عددي صحيح (Integer)
+height = 1.75  # عددي عشري (Float)
+is_student = True  # منطقي (Boolean)
+
+# طباعة المتغيرات
+print("الاسم:", name)
+print("العمر:", age)
+print("الطول:", height)
+print("طالب؟", is_student)
+
+# أنواع البيانات الأساسية في بايثون
+# - النصوص (Strings): "نص"
+# - الأعداد الصحيحة (Integers): 10, -5, 0
+# - الأعداد العشرية (Floats): 3.14, -0.001
+# - القيم المنطقية (Booleans): True, False
+# - القوائم (Lists): [1, 2, 3]
+# - المجموعات (Tuples): (1, 2, 3)
+# - القواميس (Dictionaries): {"name": "أحمد", "age": 25}
+# - المجموعات (Sets): {1, 2, 3}</code></pre>
+                                </div>
+                                
+                                <div class="code-output">
+                                    <div class="code-output-title">المخرجات:</div>
+                                    <pre>الاسم: أحمد
+العمر: 25
+الطول: 1.75
+طالب؟ True</pre>
+                                </div>
+                            </div>
+                            
+                            <div class="python-concept">
+                                <div class="python-concept-header">
+                                    <div class="python-concept-icon">
+                                        <i class="fas fa-code"></i>
+                                    </div>
+                                    <div class="python-concept-name">الجمل الشرطية (if-elif-else)</div>
+                                </div>
+                                <p class="python-concept-desc">
+                                    تسمح الجمل الشرطية لبرنامجك باتخاذ قرارات بناءً على شروط معينة. في بايثون نستخدم if للشرط الأساسي، elif للشروط الإضافية، و else للحالة الافتراضية.
+                                </p>
+                                
+                                <div class="code-block mt-3">
+                                    <div class="code-header">
+                                        <span class="code-language">Python</span>
+                                        <button class="copy-btn">نسخ الكود</button>
+                                    </div>
+                                    <pre><code class="language-python"># مثال على الجمل الشرطية
+grade = 85
+
+if grade >= 90:
+    print("ممتاز")
+elif grade >= 80:
+    print("جيد جداً")
+elif grade >= 70:
+    print("جيد")
+elif grade >= 60:
+    print("مقبول")
+else:
+    print("راسب")
+
+# العوامل المنطقية المستخدمة في الشروط
+# == يساوي
+# != لا يساوي
+# > أكبر من
+# < أصغر من
+# >= أكبر من أو يساوي
+# <= أصغر من أو يساوي
+# and و
+# or أو
+# not نفي</code></pre>
+                                </div>
+                                
+                                <div class="code-output">
+                                    <div class="code-output-title">المخرجات:</div>
+                                    <pre>جيد جداً</pre>
+                                </div>
+                            </div>
+                            
+                            <div class="python-concept">
+                                <div class="python-concept-header">
+                                    <div class="python-concept-icon">
+                                        <i class="fas fa-redo"></i>
+                                    </div>
+                                    <div class="python-concept-name">الحلقات التكرارية (Loops)</div>
+                                </div>
+                                <p class="python-concept-desc">
+                                    الحلقات التكرارية تسمح لك بتنفيذ مجموعة من الأوامر عدة مرات. في بايثون لدينا نوعان رئيسيان من الحلقات: for للتكرار بعدد معروف من المرات، و while للتكرار طالما تحقق شرط معين.
+                                </p>
+                                
+                                <div class="code-block mt-3">
+                                    <div class="code-header">
+                                        <span class="code-language">Python</span>
+                                        <button class="copy-btn">نسخ الكود</button>
+                                    </div>
+                                    <pre><code class="language-python"># حلقة for للتكرار عبر قائمة
+fruits = ["تفاح", "موز", "برتقال"]
+for fruit in fruits:
+    print(fruit)
+
+# حلقة for مع التكرار بعدد معين
+for i in range(5):  # من 0 إلى 4
+    print("التكرار رقم", i)
+
+# حلقة while
+count = 0
+while count < 3:
+    print("العد:", count)
+    count += 1  # زيادة قيمة العد بمقدار 1
+
+# كلمات التحكم في الحلقات
+# break: إيقاف الحلقة فوراً
+# continue: تخطي التكرار الحالي والانتقال للتالي
+# else: تنفيذ كود عند انتهاء الحلقة (بدون break)</code></pre>
+                                </div>
+                                
+                                <div class="code-output">
+                                    <div class="code-output-title">المخرجات:</div>
+                                    <pre>تفاح
+موز
+برتقال
+التكرار رقم 0
+التكرار رقم 1
+التكرار رقم 2
+التكرار رقم 3
+التكرار رقم 4
+العد: 0
+العد: 1
+العد: 2</pre>
+                                </div>
+                            </div>
+                            
+                            <div class="python-video animate-pulse">
+                                <iframe src="https://www.youtube.com/embed/Y8Tko2YC5hA" title="أساسيات البرمجة بلغة بايثون" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                            </div>
+                            
+                            <div class="python-card">
+                                <h3 class="python-card-title"><i class="fas fa-lightbulb"></i> نصائح لكتابة كود بايثون فعال</h3>
+                                <p>لكتابة برامج بايثون جيدة وسهلة الصيانة، اتبع هذه النصائح:</p>
+                                <ol>
+                                    <li><strong>استخدم أسماء متغيرات واضحة:</strong> مثل <code>student_name</code> بدلاً من <code>sn</code></li>
+                                    <li><strong>التزم بمسافات بادئة متسقة:</strong> بايثون تعتمد على المسافات البادئة في تنظيم الكود</li>
+                                    <li><strong>اكتب تعليقات واضحة:</strong> خاصة للأجزاء المعقدة من الكود</li>
+                                    <li><strong>قسّم الكود إلى دوال:</strong> بدلاً من كتابة كل الشيفرة في مكان واحد</li>
+                                    <li><strong>استخدم معيار PEP 8:</strong> وهو دليل أسلوب كتابة كود بايثون</li>
+                                    <li><strong>اختبر كودك بشكل متكرر:</strong> بعد كتابة كل جزء صغير</li>
+                                    <li><strong>أعد استخدام الكود:</strong> عبر الدوال والوحدات بدلاً من إعادة الكتابة</li>
+                                </ol>
+                                
+                                <div class="code-block mt-3">
+                                    <div class="code-header">
+                                        <span class="code-language">Python</span>
+                                        <button class="copy-btn">نسخ الكود</button>
+                                    </div>
+                                    <pre><code class="language-python"># مثال على كود جيد التنظيم حسب PEP 8
+
+def calculate_average(grades):
+    """تحسب متوسط الدرجات وتعيد النتيجة.
+    
+    Args:
+        grades (list): قائمة بأعداد تمثل الدرجات
+        
+    Returns:
+        float: متوسط الدرجات
+    """
+    if not grades:  # إذا كانت القائمة فارغة
+        return 0.0
+    
+    total = sum(grades)
+    average = total / len(grades)
+    return round(average, 2)  # تقريب إلى منزلتين عشريتين
+
+
+# استخدام الدالة
+student_grades = [85, 90, 78, 92, 88]
+print("المتوسط:", calculate_average(student_grades))</code></pre>
+                                </div>
+                                
+                                <div class="code-output">
+                                    <div class="code-output-title">المخرجات:</div>
+                                    <pre>المتوسط: 86.6</pre>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- هياكل البيانات -->
+                        <div class="python-section">
+                            <h2 class="python-section-title">هياكل البيانات في بايثون</h2>
+                            <p>هياكل البيانات هي طرق لتخزين وتنظيم البيانات في الذاكرة. بايثون توفر عدة هياكل بيانات مدمجة تختلف في خصائصها واستخداماتها.</p>
+                            
+                            <div class="table-responsive">
+                                <table class="python-table">
+                                    <thead>
+                                        <tr>
+                                            <th>الهيكل</th>
+                                            <th>الوصف</th>
+                                            <th>مثال</th>
+                                            <th>قابل للتغيير</th>
+                                            <th>مفهرس</th>
+                                            <th>مكررات</th>
+                                            <th>الترتيب</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>List</td>
+                                            <td>قائمة مرتبة من العناصر</td>
+                                            <td><code>[1, 2, 3]</code></td>
+                                            <td>نعم</td>
+                                            <td>نعم</td>
+                                            <td>مسموح</td>
+                                            <td>محفوظ</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Tuple</td>
+                                            <td>قائمة مرتبة غير قابلة للتغيير</td>
+                                            <td><code>(1, 2, 3)</code></td>
+                                            <td>لا</td>
+                                            <td>نعم</td>
+                                            <td>مسموح</td>
+                                            <td>محفوظ</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Set</td>
+                                            <td>مجموعة غير مرتبة من العناصر الفريدة</td>
+                                            <td><code>{1, 2, 3}</code></td>
+                                            <td>نعم</td>
+                                            <td>لا</td>
+                                            <td>غير مسموح</td>
+                                            <td>غير محفوظ</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Dictionary</td>
+                                            <td>مجموعة من أزواج المفتاح والقيمة</td>
+                                            <td><code>{"name": "أحمد", "age": 25}</code></td>
+                                            <td>نعم</td>
+                                            <td>نعم (بالمفتاح)</td>
+                                            <td>مسموح (المفاتيح)</td>
+                                            <td>غير محفوظ (قبل 3.7)</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            
+                            <div class="python-card">
+                                <h3 class="python-card-title"><i class="fas fa-list"></i> القوائم (Lists)</h3>
+                                <p>القوائم هي أكثر هياكل البيانات استخداماً في بايثون. يمكنها تخزين أي نوع من البيانات ويمكن تعديلها بعد الإنشاء.</p>
+                                
+                                <div class="code-block mt-3">
+                                    <div class="code-header">
+                                        <span class="code-language">Python</span>
+                                        <button class="copy-btn">نسخ الكود</button>
+                                    </div>
+                                    <pre><code class="language-python"># إنشاء قائمة
+numbers = [1, 2, 3, 4, 5]
+fruits = ["تفاح", "موز", "برتقال"]
+
+# الوصول إلى العناصر
+print(fruits[0])  # العنصر الأول (تفاح)
+print(fruits[-1])  # العنصر الأخير (برتقال)
+
+# تعديل القائمة
+fruits.append("فراولة")  # إضافة عنصر في النهاية
+fruits.insert(1, "عنب")  # إدراج عنصر في موضع معين
+fruits.remove("موز")  # حذف عنصر معين
+popped = fruits.pop()  # إزالة العنصر الأخير وإعادته
+
+# عمليات أخرى
+length = len(fruits)  # عدد العناصر
+sliced = fruits[1:3]  # جزء من القائمة
+combined = numbers + fruits  # دمج قائمتين
+repeated = numbers * 2  # تكرار القائمة
+
+# طرق متقدمة
+squares = [x**2 for x in numbers]  # إنشاء قائمة بتربيع الأعداد
+filtered = [x for x in numbers if x % 2 == 0]  # تصفية الأعداد الزوجية</code></pre>
+                                </div>
+                                
+                                <div class="code-output">
+                                    <div class="code-output-title">المخرجات:</div>
+                                    <pre>تفاح
+برتقال</pre>
+                                </div>
+                            </div>
+                            
+                            <div class="python-card">
+                                <h3 class="python-card-title"><i class="fas fa-book"></i> القواميس (Dictionaries)</h3>
+                                <p>القواميس تخزن البيانات على شكل أزواج مفتاح-قيمة. المفاتيح يجب أن تكون فريدة وغير قابلة للتغيير (أعداد، نصوص، tuples).</p>
+                                
+                                <div class="code-block mt-3">
+                                    <div class="code-header">
+                                        <span class="code-language">Python</span>
+                                        <button class="copy-btn">نسخ الكود</button>
+                                    </div>
+                                    <pre><code class="language-python"># إنقام قاموس
+student = {
+    "name": "أحمد",
+    "age": 22,
+    "major": "علوم الحاسب",
+    "grades": [85, 90, 78]
+}
+
+# الوصول إلى القيم
+print(student["name"])  # أحمد
+print(student.get("age", 0))  # 22 (0 قيمة افتراضية إذا لم يوجد المفتاح)
+
+# تعديل القاموس
+student["year"] = 3  # إضافة مفتاح جديد
+student["age"] = 23  # تحديث قيمة موجودة
+del student["grades"]  # حذف مفتاح
+
+# طرق مفيدة
+keys = student.keys()  # جميع المفاتيح
+values = student.values()  # جميع القيم
+items = student.items()  # أزواج المفتاح-قيمة
+
+# التكرار عبر القاموس
+for key, value in student.items():
+    print(f"{key}: {value}")
+
+# قاموس متداخل
+university = {
+    "name": "جامعة التقنية",
+    "departments": {
+        "cs": "علوم الحاسب",
+        "eng": "الهندسة",
+        "med": "الطب"
+    }
+}</code></pre>
+                                </div>
+                                
+                                <div class="code-output">
+                                    <div class="code-output-title">المخرجات:</div>
+                                    <pre>أحمد
+22
+name: أحمد
+age: 23
+major: علوم الحاسب
+year: 3</pre>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- التنقل بين الدروس -->
+                        <div class="python-actions">
+                            <a href="#" class="btn btn-python btn-prev"><i class="fas fa-arrow-right"></i> الدرس السابق</a>
+                            <a href="#" class="btn btn-python btn-next">الدرس التالي <i class="fas fa-arrow-left"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Floating Action Button -->
+    <button class="fab animate__animated animate__fadeInUp animate__delay-3s" data-bs-toggle="tooltip" data-bs-placement="left" title="احصل على مساعدة">
+        <i class="fas fa-question"></i>
+    </button>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Tajawal Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+    <!-- AOS Animation -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <!-- Highlight.js for code syntax highlighting -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.7.0/highlight.min.js"></script>
+    <script>
+        // Initialize AOS animation
+        AOS.init({
+            duration: 800,
+            easing: 'ease-in-out',
+            once: true
+        });
+        
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+        
+        // Initialize tooltips
+        var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+        var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+            return new bootstrap.Tooltip(tooltipTriggerEl);
+        });
+        
+        // تنشيط عناصر القائمة الجانبية عند النقر
+        document.querySelectorAll('.sidebar-menu a').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                document.querySelectorAll('.sidebar-menu a').forEach(item => {
+                    item.classList.remove('active');
+                });
+                this.classList.add('active');
+                
+                // Scroll to section smoothly
+                const targetId = this.getAttribute('href');
+                if(targetId && targetId !== '#') {
+                    document.querySelector(targetId).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Simulate progress increase for demo
+        setTimeout(() => {
+            const progressBar = document.querySelector('.progress-bar');
+            if(progressBar.getAttribute('aria-valuenow') === '15') {
+                progressBar.style.width = '30%';
+                progressBar.setAttribute('aria-valuenow', '30');
+            }
+        }, 2000);
+        
+        // Copy code button functionality
+        document.querySelectorAll('.copy-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                const codeBlock = this.closest('.code-block');
+                const code = codeBlock.querySelector('code').textContent;
+                navigator.clipboard.writeText(code).then(() => {
+                    const originalText = this.textContent;
+                    this.textContent = 'تم النسخ!';
+                    setTimeout(() => {
+                        this.textContent = originalText;
+                    }, 2000);
+                });
+            });
+        });
+        
+        // Initialize syntax highlighting
+        hljs.highlightAll();
+    </script>
+</body>
+</html>

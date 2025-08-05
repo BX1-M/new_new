@@ -1,0 +1,1872 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>دليل الأمن السيبراني الشامل | أكاديمية الأمن السيبراني المتقدم</title>
+    <meta name="description" content="دليل شامل للأمن السيبراني يتضمن أساسيات الحماية، أنواع الهجمات، أدوات الأمن، وأفضل الممارسات لتأمين الأنظمة والشبكات">
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <!-- Animate.css -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <!-- Highlight.js for code syntax highlighting -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.7.0/styles/atom-one-dark.min.css">
+    <style>
+        :root {
+            --primary-color: #2563EB;
+            --primary-dark: #1E40AF;
+            --secondary-color: #10B981;
+            --secondary-dark: #059669;
+            --dark-color: #1E293B;
+            --darker-color: #0F172A;
+            --light-color: #F8FAFC;
+            --cyber-green: #00FF8F;
+            --cyber-blue: #00D1FF;
+            --cyber-purple: #8A2BE2;
+            --cyber-orange: #FF7D33;
+            --cyber-red: #FF4D4D;
+            --cyber-yellow: #FFD700;
+        }
+        
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: var(--light-color);
+            color: var(--dark-color);
+            line-height: 1.8;
+        }
+        
+        /* Navbar */
+        .navbar {
+            background: linear-gradient(135deg, var(--darker-color) 0%, var(--dark-color) 100%);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.2);
+            padding: 1rem 0;
+            transition: all 0.3s ease;
+        }
+        
+        .navbar.scrolled {
+            padding: 0.5rem 0;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+        
+        .navbar-brand {
+            font-weight: 800;
+            font-size: 1.6rem;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(90deg, var(--cyber-green), var(--cyber-blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-fill-color: transparent;
+        }
+        
+        .navbar-brand i {
+            margin-left: 0.5rem;
+            font-size: 1.8rem;
+        }
+        
+        .nav-link {
+            font-weight: 600;
+            margin: 0 0.75rem;
+            position: relative;
+            padding: 0.5rem 0;
+            color: rgba(255, 255, 255, 0.9);
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--cyber-green), var(--cyber-blue));
+            transition: width 0.3s ease;
+            border-radius: 3px;
+        }
+        
+        .nav-link:hover,
+        .nav-link:focus {
+            color: white;
+        }
+        
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 100%;
+            left: 0;
+        }
+        
+        .btn-outline-cyber {
+            border: 2px solid var(--cyber-green);
+            color: var(--cyber-green);
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-outline-cyber:hover {
+            background: var(--cyber-green);
+            color: var(--darker-color);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 255, 143, 0.3);
+        }
+        
+        /* Cyber Hero Section */
+        .cyber-hero {
+            background: linear-gradient(135deg, rgba(30, 41, 59, 0.95) 0%, rgba(15, 23, 42, 0.98) 100%), 
+                        url('https://images.unsplash.com/photo-1550751827-4bd374c3f58b?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80') no-repeat center center;
+            background-size: cover;
+            color: white;
+            padding: 8rem 0 5rem;
+            position: relative;
+            overflow: hidden;
+            clip-path: polygon(0 0, 100% 0, 100% 95%, 0 100%);
+            margin-bottom: -5rem;
+        }
+        
+        .cyber-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,0 L100,0 L100,100 L0,100 Z" fill="none" stroke="%2300FF8F" stroke-width="0.5" stroke-dasharray="5,5" /></svg>');
+            opacity: 0.15;
+            pointer-events: none;
+        }
+        
+        .cyber-hero-title {
+            font-size: 3.5rem;
+            font-weight: 900;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(90deg, var(--cyber-blue), var(--cyber-green));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-fill-color: transparent;
+            line-height: 1.2;
+            text-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .cyber-hero-subtitle {
+            font-size: 1.3rem;
+            opacity: 0.9;
+            margin-bottom: 2.5rem;
+            max-width: 700px;
+        }
+        
+        .cyber-breadcrumb {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 0.75rem 1.5rem;
+            border-radius: 50px;
+            display: inline-flex;
+            align-items: center;
+            margin-bottom: 2rem;
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .cyber-breadcrumb a {
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            font-weight: 500;
+        }
+        
+        .cyber-breadcrumb a:hover {
+            color: var(--cyber-blue);
+            transform: translateX(-3px);
+        }
+        
+        .cyber-breadcrumb .separator {
+            margin: 0 0.75rem;
+            opacity: 0.6;
+            color: rgba(255, 255, 255, 0.5);
+        }
+        
+        .hero-cta {
+            display: flex;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        
+        .btn-hero {
+            padding: 0.9rem 2rem;
+            border-radius: 50px;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            font-size: 1.05rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .btn-hero i {
+            margin-left: 0.75rem;
+            font-size: 1.1rem;
+        }
+        
+        .btn-primary-hero {
+            background: linear-gradient(135deg, var(--cyber-blue), var(--cyber-green));
+            color: var(--darker-color);
+            border: none;
+        }
+        
+        .btn-primary-hero:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 209, 255, 0.4);
+            color: var(--darker-color);
+        }
+        
+        .btn-outline-hero {
+            border: 2px solid var(--cyber-green);
+            color: var(--cyber-green);
+            background: transparent;
+        }
+        
+        .btn-outline-hero:hover {
+            background: rgba(0, 255, 143, 0.1);
+            color: var(--cyber-green);
+            transform: translateY(-5px);
+        }
+        
+        /* Cyber Content */
+        .cyber-content {
+            padding: 6rem 0 4rem;
+            position: relative;
+        }
+        
+        .cyber-content::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: radial-gradient(rgba(0, 255, 143, 0.05) 1px, transparent 1px);
+            background-size: 20px 20px;
+            opacity: 0.3;
+            pointer-events: none;
+            z-index: -1;
+        }
+        
+        .cyber-sidebar {
+            position: sticky;
+            top: 120px;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.08);
+            padding: 2rem;
+            height: fit-content;
+            border: 1px solid rgba(0, 0, 0, 0.03);
+            transition: all 0.3s ease;
+        }
+        
+        .cyber-sidebar:hover {
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.12);
+            transform: translateY(-5px);
+        }
+        
+        .sidebar-title {
+            font-size: 1.35rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            color: var(--cyber-green);
+            display: flex;
+            align-items: center;
+            position: relative;
+            padding-bottom: 0.75rem;
+        }
+        
+        .sidebar-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 60px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--cyber-blue), var(--cyber-green));
+            border-radius: 2px;
+        }
+        
+        .sidebar-title i {
+            margin-left: 0.75rem;
+            font-size: 1.2rem;
+        }
+        
+        .sidebar-menu {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        
+        .sidebar-menu li {
+            margin-bottom: 0.75rem;
+            position: relative;
+        }
+        
+        .sidebar-menu a {
+            display: flex;
+            align-items: center;
+            padding: 0.9rem 1.25rem;
+            border-radius: 10px;
+            color: var(--dark-color);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            background: rgba(248, 250, 252, 0.5);
+            border: 1px solid rgba(0, 0, 0, 0.03);
+        }
+        
+        .sidebar-menu a:hover,
+        .sidebar-menu a.active {
+            background: linear-gradient(90deg, rgba(0, 255, 143, 0.1) 0%, rgba(0, 209, 255, 0.1) 100%);
+            color: var(--cyber-green);
+            border-color: rgba(0, 255, 143, 0.2);
+            transform: translateX(-5px);
+        }
+        
+        .sidebar-menu a.active {
+            box-shadow: 3px 0 0 0 var(--cyber-green) inset;
+        }
+        
+        .sidebar-menu a i {
+            margin-left: 0.75rem;
+            font-size: 0.9rem;
+            color: var(--cyber-green);
+        }
+        
+        .sidebar-menu a.active i {
+            color: var(--cyber-blue);
+        }
+        
+        .progress-container {
+            background: rgba(248, 250, 252, 0.8);
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin-top: 2rem;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+        
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--dark-color);
+        }
+        
+        .progress {
+            height: 12px;
+            border-radius: 6px;
+            background: rgba(0, 255, 143, 0.1);
+            overflow: visible;
+        }
+        
+        .progress-bar {
+            background: linear-gradient(90deg, var(--cyber-blue), var(--cyber-green));
+            border-radius: 6px;
+            position: relative;
+            overflow: visible;
+            transition: width 1s ease-in-out;
+        }
+        
+        .progress-bar::after {
+            content: attr(aria-valuenow)'%';
+            position: absolute;
+            left: -40px;
+            top: -30px;
+            background: var(--cyber-green);
+            color: white;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+        
+        .progress-bar::before {
+            content: '';
+            position: absolute;
+            left: -10px;
+            top: -6px;
+            width: 20px;
+            height: 20px;
+            background: var(--cyber-green);
+            transform: rotate(45deg);
+            z-index: -1;
+        }
+        
+        .certificate-btn {
+            background: linear-gradient(135deg, var(--cyber-purple), var(--cyber-green));
+            color: white;
+            border: none;
+            padding: 1rem;
+            border-radius: 10px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 1.5rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(138, 43, 226, 0.3);
+            width: 100%;
+        }
+        
+        .certificate-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(138, 43, 226, 0.4);
+            color: white;
+        }
+        
+        .certificate-btn i {
+            margin-left: 0.75rem;
+            font-size: 1.2rem;
+        }
+        
+        .cyber-main {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.08);
+            padding: 3rem;
+            border: 1px solid rgba(0, 0, 0, 0.03);
+            transition: all 0.3s ease;
+        }
+        
+        .cyber-main:hover {
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.12);
+        }
+        
+        .cyber-section {
+            margin-bottom: 4rem;
+        }
+        
+        .cyber-section-title {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 2rem;
+            color: var(--dark-color);
+            position: relative;
+            padding-bottom: 1rem;
+            line-height: 1.3;
+        }
+        
+        .cyber-section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 100px;
+            height: 5px;
+            background: linear-gradient(90deg, var(--cyber-blue), var(--cyber-green));
+            border-radius: 3px;
+        }
+        
+        .cyber-card {
+            background: linear-gradient(135deg, rgba(248, 250, 252, 0.8) 0%, rgba(255, 255, 255, 1) 100%);
+            border-radius: 14px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border-right: 5px solid var(--cyber-green);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+            border-left: none;
+        }
+        
+        .cyber-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+        }
+        
+        .cyber-card.important {
+            border-right-color: var(--cyber-red);
+            background: linear-gradient(135deg, rgba(255, 237, 230, 0.8) 0%, rgba(255, 255, 255, 1) 100%);
+        }
+        
+        .cyber-card.important .cyber-card-title {
+            color: var(--cyber-red);
+        }
+        
+        .cyber-card.warning {
+            border-right-color: var(--cyber-yellow);
+            background: linear-gradient(135deg, rgba(255, 253, 230, 0.8) 0%, rgba(255, 255, 255, 1) 100%);
+        }
+        
+        .cyber-card.warning .cyber-card-title {
+            color: var(--cyber-yellow);
+        }
+        
+        .cyber-card-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1.25rem;
+            color: var(--cyber-green);
+            display: flex;
+            align-items: center;
+        }
+        
+        .cyber-card-title i {
+            margin-left: 0.75rem;
+            font-size: 1.3rem;
+        }
+        
+        /* Code blocks styling */
+        .code-block {
+            background: #282c34;
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin: 2rem 0;
+            overflow-x: auto;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            position: relative;
+        }
+        
+        .code-block pre {
+            margin: 0;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            direction: ltr;
+            text-align: left;
+        }
+        
+        .code-block code {
+            font-family: 'Courier New', Courier, monospace;
+            color: #abb2bf;
+        }
+        
+        .code-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            color: white;
+            font-weight: 600;
+        }
+        
+        .code-language {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 0.25rem 0.75rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+        }
+        
+        .copy-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.85rem;
+        }
+        
+        .copy-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+        
+        .code-output {
+            background: #1e1e1e;
+            color: #d4d4d4;
+            border-radius: 8px;
+            padding: 1rem;
+            margin-top: 1rem;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.9rem;
+            line-height: 1.6;
+            border-left: 4px solid var(--cyber-green);
+        }
+        
+        .code-output-title {
+            color: #9cdcfe;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+        
+        /* Cyber concepts styling */
+        .cyber-concept {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            padding: 2rem;
+            position: relative;
+            border: 1px solid rgba(0, 0, 0, 0.03);
+            transition: all 0.3s ease;
+            overflow: hidden;
+            margin-bottom: 2rem;
+        }
+        
+        .cyber-concept::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 5px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--cyber-blue), var(--cyber-green));
+        }
+        
+        .cyber-concept:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        }
+        
+        .cyber-concept-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.25rem;
+        }
+        
+        .cyber-concept-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--cyber-green), var(--cyber-blue));
+            color: var(--darker-color);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 1.3rem;
+            flex-shrink: 0;
+            box-shadow: 0 5px 15px rgba(0, 255, 143, 0.3);
+        }
+        
+        .cyber-concept-name {
+            font-weight: 800;
+            font-size: 1.3rem;
+            color: var(--dark-color);
+            flex-grow: 1;
+            margin-right: 1.5rem;
+        }
+        
+        .cyber-concept-desc {
+            color: var(--dark-color);
+            opacity: 0.9;
+            line-height: 1.9;
+        }
+        
+        .cyber-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin: 2.5rem 0;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        }
+        
+        .cyber-table th {
+            background: linear-gradient(135deg, var(--cyber-green), var(--cyber-purple));
+            color: white;
+            padding: 1.25rem;
+            text-align: right;
+            font-weight: 700;
+            border: none;
+        }
+        
+        .cyber-table td {
+            padding: 1.25rem;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+            background: white;
+            transition: all 0.3s ease;
+        }
+        
+        .cyber-table tr:last-child td {
+            border-bottom: none;
+        }
+        
+        .cyber-table tr:nth-child(even) td {
+            background: rgba(248, 250, 252, 0.7);
+        }
+        
+        .cyber-table tr:hover td {
+            background: rgba(0, 255, 143, 0.05);
+            transform: scale(1.01);
+        }
+        
+        .cyber-img {
+            width: 100%;
+            border-radius: 16px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+            margin: 2.5rem 0;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+        
+        .cyber-img:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+        }
+        
+        .cyber-img-caption {
+            text-align: center;
+            font-size: 0.9rem;
+            color: rgba(30, 41, 59, 0.7);
+            margin-top: -1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .cyber-video {
+            width: 100%;
+            border-radius: 16px;
+            overflow: hidden;
+            margin: 2.5rem 0;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            background: var(--darker-color);
+        }
+        
+        .cyber-video:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+        }
+        
+        .cyber-video iframe {
+            width: 100%;
+            height: 500px;
+            border: none;
+            display: block;
+        }
+        
+        .cyber-list {
+            list-style-type: none;
+            padding: 0;
+            margin: 1.5rem 0;
+        }
+        
+        .cyber-list li {
+            padding: 0.75rem 0;
+            padding-right: 2rem;
+            position: relative;
+            border-bottom: 1px dashed rgba(0, 0, 0, 0.1);
+        }
+        
+        .cyber-list li::before {
+            content: '\f054';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            position: absolute;
+            right: 0;
+            top: 0.75rem;
+            color: var(--cyber-green);
+        }
+        
+        .cyber-actions {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(0, 0, 0, 0.05);
+        }
+        
+        .btn-cyber {
+            padding: 1rem 2rem;
+            border-radius: 12px;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            font-size: 1.05rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .btn-cyber i {
+            margin-left: 0.75rem;
+            font-size: 1.1rem;
+        }
+        
+        .btn-prev {
+            background: rgba(0, 255, 143, 0.1);
+            color: var(--cyber-green);
+        }
+        
+        .btn-prev:hover {
+            background: rgba(0, 255, 143, 0.2);
+            transform: translateX(-5px);
+        }
+        
+        .btn-next {
+            background: linear-gradient(135deg, var(--cyber-green), var(--cyber-purple));
+            color: white;
+        }
+        
+        .btn-next:hover {
+            background: linear-gradient(135deg, var(--primary-dark), var(--cyber-purple));
+            transform: translateX(5px);
+        }
+        
+        /* Tooltip */
+        .tooltip-inner {
+            background: var(--darker-color);
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            font-family: 'Tajawal', sans-serif;
+        }
+        
+        .bs-tooltip-auto[data-popper-placement^=top] .tooltip-arrow::before, 
+        .bs-tooltip-top .tooltip-arrow::before {
+            border-top-color: var(--darker-color);
+        }
+        
+        /* Floating Action Button */
+        .fab {
+            position: fixed;
+            bottom: 2rem;
+            left: 2rem;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--cyber-blue), var(--cyber-green));
+            color: var(--darker-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            box-shadow: 0 10px 30px rgba(0, 255, 143, 0.3);
+            z-index: 1000;
+            transition: all 0.3s ease;
+            border: none;
+        }
+        
+        .fab:hover {
+            transform: translateY(-5px) scale(1.1);
+            box-shadow: 0 15px 40px rgba(0, 255, 143, 0.4);
+            color: var(--darker-color);
+        }
+        
+        /* Threat categories */
+        .threat-category {
+            margin-bottom: 2rem;
+        }
+        
+        .threat-category-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--cyber-green);
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid rgba(0, 255, 143, 0.2);
+        }
+        
+        .threat-item {
+            background: white;
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+            border-left: 4px solid var(--cyber-green);
+        }
+        
+        .threat-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .threat-name {
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: var(--dark-color);
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .threat-name i {
+            margin-left: 0.5rem;
+            color: var(--cyber-green);
+        }
+        
+        .threat-desc {
+            color: var(--dark-color);
+            opacity: 0.8;
+            margin-bottom: 0.5rem;
+        }
+        
+        .threat-example {
+            background: rgba(248, 250, 252, 0.8);
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.9rem;
+            color: var(--cyber-green);
+            direction: ltr;
+            text-align: left;
+            overflow-x: auto;
+        }
+        
+        /* Security domains */
+        .domain-card {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            border-left: 4px solid var(--cyber-blue);
+        }
+        
+        .domain-card-title {
+            font-weight: 700;
+            font-size: 1.3rem;
+            color: var(--cyber-blue);
+            margin-bottom: 1rem;
+        }
+        
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .cyber-hero-title {
+                font-size: 3rem;
+            }
+            
+            .cyber-sidebar {
+                padding: 1.5rem;
+            }
+        }
+        
+        @media (max-width: 992px) {
+            .cyber-hero {
+                padding: 7rem 0 4rem;
+                clip-path: polygon(0 0, 100% 0, 100% 97%, 0 100%);
+                margin-bottom: -3rem;
+            }
+            
+            .cyber-hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .cyber-sidebar {
+                margin-bottom: 2rem;
+                position: static;
+            }
+            
+            .cyber-video iframe {
+                height: 400px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .cyber-hero {
+                padding: 6rem 0 3rem;
+                text-align: center;
+            }
+            
+            .cyber-hero-title {
+                font-size: 2.2rem;
+            }
+            
+            .cyber-hero-subtitle {
+                margin-left: auto;
+                margin-right: auto;
+            }
+            
+            .hero-cta {
+                justify-content: center;
+            }
+            
+            .cyber-section-title {
+                font-size: 1.7rem;
+            }
+            
+            .cyber-main {
+                padding: 2rem;
+            }
+            
+            .cyber-video iframe {
+                height: 350px;
+            }
+            
+            .cyber-actions {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .btn-cyber {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .cyber-hero-title {
+                font-size: 1.9rem;
+            }
+            
+            .cyber-hero-subtitle {
+                font-size: 1.1rem;
+            }
+            
+            .cyber-breadcrumb {
+                padding: 0.5rem 1rem;
+                font-size: 0.9rem;
+            }
+            
+            .cyber-section-title {
+                font-size: 1.5rem;
+            }
+            
+            .cyber-card {
+                padding: 1.5rem;
+            }
+            
+            .cyber-card-title {
+                font-size: 1.3rem;
+            }
+            
+            .cyber-concept-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .cyber-concept-icon {
+                margin-bottom: 1rem;
+            }
+            
+            .cyber-video iframe {
+                height: 250px;
+            }
+            
+            .fab {
+                width: 50px;
+                height: 50px;
+                font-size: 1.2rem;
+                bottom: 1.5rem;
+                left: 1.5rem;
+            }
+        }
+        
+        /* Animations */
+        .animate-float {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+        
+        .animate-pulse {
+            animation: pulse 2s ease infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+    <!-- شريط التنقل -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-shield-alt"></i>أكاديمية الأمن السيبراني
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html"><i class="fas fa-home"></i> الرئيسية</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="Networking.html"><i class="fas fa-network-wired"></i> الشبكات</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="python.html"><i class="fab fa-python"></i> البرمجة</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="kali.html"><i class="fab fa-linux"></i> كالي لينكس</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="syber.html"><i class="fas fa-lock"></i> الأمن السيبراني</a>
+                    </li>
+                    <li class="nav-item d-lg-none mt-2">
+                        <a href="login.html" class="btn btn-outline-cyber w-100"><i class="fas fa-sign-in-alt"></i> تسجيل الدخول</a>
+                    </li>
+                </ul>
+                <div class="d-flex ms-3 d-none d-lg-block">
+                    <a href="login.html" class="btn btn-outline-cyber"><i class="fas fa-sign-in-alt"></i> تسجيل الدخول</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- قسم البطل -->
+    <section class="cyber-hero">
+        <div class="container">
+            <div class="cyber-breadcrumb animate__animated animate__fadeIn">
+                <a href="index.html"><i class="fas fa-home"></i> الرئيسية</a>
+                <span class="separator"><i class="fas fa-chevron-left"></i></span>
+                <a href="courses.html"><i class="fas fa-graduation-cap"></i> المسارات التعليمية</a>
+                <span class="separator"><i class="fas fa-chevron-left"></i></span>
+                <a href="#"><i class="fas fa-lock"></i> الأمن السيبراني</a>
+            </div>
+            <h1 class="cyber-hero-title animate__animated animate__fadeInUp">الدليل الشامل للأمن السيبراني</h1>
+            <p class="cyber-hero-subtitle animate__animated animate__fadeInUp animate__delay-1s">الأمن السيبراني هو حماية الأنظمة والشبكات والبرامج من الهجمات الرقمية. في هذا الدليل ستتعلم أساسيات الأمن السيبراني، أنواع التهديدات، أدوات الحماية، وأفضل الممارسات لتأمين بياناتك وأنظمتك.</p>
+            
+            <div class="hero-cta animate__animated animate__fadeInUp animate__delay-2s">
+                <a href="#course-content" class="btn btn-primary-hero">
+                    <i class="fas fa-play"></i> ابدأ التعلم الآن
+                </a>
+                <a href="#course-features" class="btn btn-outline-hero">
+                    <i class="fas fa-info-circle"></i> مميزات الدورة
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- محتوى الأمن السيبراني -->
+    <section class="cyber-content" id="course-content">
+        <div class="container">
+            <div class="row">
+                <!-- القائمة الجانبية -->
+                <div class="col-lg-3">
+                    <div class="cyber-sidebar" data-aos="fade-up">
+                        <h3 class="sidebar-title"><i class="fas fa-list-ul"></i> محتويات الدورة</h3>
+                        <ul class="sidebar-menu">
+                            <li><a href="#" class="active"><i class="fas fa-play-circle"></i> مقدمة في الأمن السيبراني</a></li>
+                            <li><a href="#"><i class="fas fa-shield-alt"></i> أساسيات الأمن السيبراني</a></li>
+                            <li><a href="#"><i class="fas fa-bug"></i> أنواع التهديدات والهجمات</a></li>
+                            <li><a href="#"><i class="fas fa-lock"></i> تقنيات الحماية والدفاع</a></li>
+                            <li><a href="#"><i class="fas fa-user-secret"></i> اختبار الاختراق الأخلاقي</a></li>
+                            <li><a href="#"><i class="fas fa-gavel"></i> القوانين والأخلاقيات</a></li>
+                            <li><a href="#"><i class="fas fa-tools"></i> أدوات الأمن السيبراني</a></li>
+                            <li><a href="#"><i class="fas fa-tasks"></i> دراسات حالة ومشاريع</a></li>
+                        </ul>
+                        
+                        <div class="progress-container" data-aos="fade-up" data-aos-delay="100">
+                            <h3 class="sidebar-title"><i class="fas fa-chart-line"></i> تقدمك</h3>
+                            <div class="progress-label">
+                                <span>إتمام الدورة</span>
+                                <span>15%</span>
+                            </div>
+                            <div class="progress mb-3">
+                                <div class="progress-bar" role="progressbar" style="width: 15%;" aria-valuenow="15" aria-valuemin="0" aria-valuemax="100"></div>
+                            </div>
+                            
+                            <button class="certificate-btn" data-bs-toggle="tooltip" data-bs-placement="top" title="ستصبح الشهادة متاحة بعد إتمام 100% من الدورة">
+                                <i class="fas fa-certificate"></i> شهادة الإنجاز
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="cyber-sidebar mt-4" data-aos="fade-up" data-aos-delay="200" id="course-features">
+                        <h3 class="sidebar-title"><i class="fas fa-star"></i> مميزات الدورة</h3>
+                        <ul class="sidebar-menu">
+                            <li><a href="#"><i class="fas fa-video"></i> 40 ساعة فيديو تعليمي</a></li>
+                            <li><a href="#"><i class="fas fa-file-alt"></i> 60 تمرين عملي</a></li>
+                            <li><a href="#"><i class="fas fa-laptop-code"></i> 20 مشروع عملي</a></li>
+                            <li><a href="#"><i class="fas fa-mobile-alt"></i> متاح على جميع الأجهزة</a></li>
+                            <li><a href="#"><i class="fas fa-infinity"></i> وصول مدى الحياة</a></li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- المحتوى الرئيسي -->
+                <div class="col-lg-9">
+                    <div class="cyber-main" data-aos="fade-up" data-aos-delay="300">
+                        <!-- مقدمة في الأمن السيبراني -->
+                        <div class="cyber-section">
+                            <h2 class="cyber-section-title">مقدمة في الأمن السيبراني</h2>
+                            <p>الأمن السيبراني هو ممارسة حماية الأنظمة والشبكات والبرامج من الهجمات الرقمية. تهدف هذه الهجمات عادةً إلى الوصول إلى المعلومات الحساسة أو تغييرها أو إتلافها، أو ابتزاز المال من المستخدمين، أو مقاطعة العمليات التجارية العادية.</p>
+                            
+                            <div class="cyber-card">
+                                <h3 class="cyber-card-title"><i class="fas fa-question-circle"></i> لماذا الأمن السيبراني مهم؟</h3>
+                                <p>في عصر التحول الرقمي، أصبح الأمن السيبراني ضرورة حتمية للأسباب التالية:</p>
+                                
+                                <div class="row mt-4">
+                                    <div class="col-md-6 mb-3">
+                                        <div class="d-flex">
+                                            <div class="me-3 text-primary">
+                                                <i class="fas fa-database fa-2x"></i>
+                                            </div>
+                                            <div>
+                                                <h5>حماية البيانات</h5>
+                                                <p class="text-muted">البيانات هي الذهب الجديد، وحمايتها من السرقة أو التلف أولوية قصوى.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <div class="d-flex">
+                                            <div class="me-3 text-primary">
+                                                <i class="fas fa-building fa-2x"></i>
+                                            </div>
+                                            <div>
+                                                <h5>حماية المؤسسات</h5>
+                                                <p class="text-muted">الهجمات السيبرانية يمكن أن تعطل عمليات المؤسسات وتسبب خسائر فادحة.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <div class="d-flex">
+                                            <div class="me-3 text-primary">
+                                                <i class="fas fa-user-shield fa-2x"></i>
+                                            </div>
+                                            <div>
+                                                <h5>حماية الأفراد</h5>
+                                                <p class="text-muted">الأفراد معرضون لسرقة الهوية والاحتيال المالي عبر الإنترنت.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <div class="d-flex">
+                                            <div class="me-3 text-primary">
+                                                <i class="fas fa-globe fa-2x"></i>
+                                            </div>
+                                            <div>
+                                                <h5>الأمن القومي</h5>
+                                                <p class="text-muted">الهجمات على البنية التحتية الحيوية قد تهدد أمن الدول.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="cyber-card important">
+                                <h3 class="cyber-card-title"><i class="fas fa-shield-alt"></i> مبادئ الأمن السيبراني الأساسية</h3>
+                                <p>يعتمد الأمن السيبراني على ثلاثة مبادئ أساسية تعرف بـ "ثالوث الأمن CIA":</p>
+                                
+                                <div class="row mt-4">
+                                    <div class="col-md-4 mb-3">
+                                        <div class="d-flex">
+                                            <div class="me-3 text-primary">
+                                                <i class="fas fa-lock fa-2x"></i>
+                                            </div>
+                                            <div>
+                                                <h5>السرية (Confidentiality)</h5>
+                                                <p class="text-muted">ضمان أن المعلومات لا يتم الكشف عنها إلا للأشخاص المصرح لهم.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4 mb-3">
+                                        <div class="d-flex">
+                                            <div class="me-3 text-primary">
+                                                <i class="fas fa-check-circle fa-2x"></i>
+                                            </div>
+                                            <div>
+                                                <h5>التكاملية (Integrity)</h5>
+                                                <p class="text-muted">ضمان دقة واكتمال المعلومات وعدم تعديلها من قبل غير المصرحين.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4 mb-3">
+                                        <div class="d-flex">
+                                            <div class="me-3 text-primary">
+                                                <i class="fas fa-clock fa-2x"></i>
+                                            </div>
+                                            <div>
+                                                <h5>التوافرية (Availability)</h5>
+                                                <p class="text-muted">ضمان أن المعلومات والأنظمة متاحة عند الحاجة إليها.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <p class="mt-3">إلى جانب هذه المبادئ الأساسية، هناك مبادئ أخرى مهمة مثل:</p>
+                                <ul class="cyber-list">
+                                    <li><strong>عدم الإنكار (Non-repudiation):</strong> عدم قدرة المستخدم على إنكار إجراء معين قام به.</li>
+                                    <li><strong>المصادقة (Authentication):</strong> التأكد من هوية المستخدم أو النظام.</li>
+                                    <li><strong>الترخيص (Authorization):</strong> تحديد الصلاحيات الممنوحة للمستخدم أو النظام.</li>
+                                    <li><strong>المساءلة (Accountability):</strong> القدرة على تتبع الإجراءات إلى مستخدم معين.</li>
+                                </ul>
+                            </div>
+                            
+                            <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="الأمن السيبراني" class="cyber-img animate-float">
+                            <p class="cyber-img-caption">الأمن السيبراني - حماية الفضاء الرقمي في عصر التكنولوجيا</p>
+                            
+                            <h3 class="mt-4">إحصائيات وأرقام عن الأمن السيبراني:</h3>
+                            <div class="table-responsive">
+                                <table class="cyber-table">
+                                    <thead>
+                                        <tr>
+                                            <th>الإحصائية</th>
+                                            <th>القيمة</th>
+                                            <th>التوقعات</th>
+                                            <th>الدلالة</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>تكلفة الجرائم السيبرانية عالمياً</td>
+                                            <td>6 تريليون دولار سنوياً (2021)</td>
+                                            <td>10 تريليون دولار سنوياً (2025)</td>
+                                            <td>أكبر تحويل للثروة الاقتصادية في التاريخ</td>
+                                        </tr>
+                                        <tr>
+                                            <td>عدد سجلات البيانات المسربة</td>
+                                            <td>36 مليار سجل (2020)</td>
+                                            <td>زيادة سنوية 15-20%</td>
+                                            <td>أزمة خصوصية عالمية</td>
+                                        </tr>
+                                        <tr>
+                                            <td>نقص العاملين في الأمن السيبراني</td>
+                                            <td>3.5 مليون وظيفة شاغرة (2021)</td>
+                                            <td>زيادة إلى 5 ملايين (2025)</td>
+                                            <td>فرص عمل هائلة في المجال</td>
+                                        </tr>
+                                        <tr>
+                                            <td>متوسط وقت اكتشاف الاختراق</td>
+                                            <td>207 أيام (2020)</td>
+                                            <td>انخفاض إلى 150 يوم (2025)</td>
+                                            <td>الحاجة إلى أدوات كشف متطورة</td>
+                                        </tr>
+                                        <tr>
+                                            <td>نسبة الهجمات بسبب خطأ بشري</td>
+                                            <td>95% من الحالات</td>
+                                            <td>استمرار الاتجاه</td>
+                                            <td>أهمية التدريب والتوعية</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        
+                        <!-- أنواع التهديدات والهجمات -->
+                        <div class="cyber-section">
+                            <h2 class="cyber-section-title">أنواع التهديدات والهجمات السيبرانية</h2>
+                            <p>تتنوع التهديدات السيبرانية من هجمات بسيطة إلى هجمات معقدة تستهدف أنظمة حيوية. فيما يلي أشهر أنواع التهديدات والهجمات:</p>
+                            
+                            <div class="threat-category">
+                                <h3 class="threat-category-title">هجمات البرمجيات الخبيثة (Malware)</h3>
+                                
+                                <div class="threat-item">
+                                    <div class="threat-name"><i class="fas fa-virus"></i> الفيروسات (Viruses)</div>
+                                    <div class="threat-desc">برامج ضارة تنتشر عن طريق إرفاق نفسها ببرامج نظيفة وتنفيذ كود ضار عند تشغيل البرنامج.</div>
+                                    <div class="threat-example">مثال: فيروس ILOVEYOU الذي تسبب في خسائر 15 مليار دولار (2000)</div>
+                                </div>
+                                
+                                <div class="threat-item">
+                                    <div class="threat-name"><i class="fas fa-biohazard"></i> الديدان (Worms)</div>
+                                    <div class="threat-desc">برامج ضارة تنتشر تلقائياً عبر الشبكات دون الحاجة إلى تفاعل المستخدم.</div>
+                                    <div class="threat-example">مثال: دودة WannaCry التي أصابت 200,000 جهاز في 150 دولة (2017)</div>
+                                </div>
+                                
+                                <div class="threat-item">
+                                    <div class="threat-name"><i class="fas fa-lock"></i> برامج الفدية (Ransomware)</div>
+                                    <div class="threat-desc">برامج ضارة تشفر ملفات الضحية وتطلب فدية مقابل فك التشفير.</div>
+                                    <div class="threat-example">مثال: هجوم Colonial Pipeline الذي تسبب في تعطيل خط أنابيب وقود رئيسي في الولايات المتحدة (2021)</div>
+                                </div>
+                                
+                                <div class="threat-item">
+                                    <div class="threat-name"><i class="fas fa-door-open"></i> أحصنة طروادة (Trojans)</div>
+                                    <div class="threat-desc">برامج ضارة تتخفى في صورة برامج شرعية لخداع المستخدمين لتثبيتها.</div>
+                                    <div class="threat-example">مثال: حصان طروادة Zeus الذي سرق بيانات مصرفية من ملايين المستخدمين</div>
+                                </div>
+                            </div>
+                            
+                            <div class="threat-category">
+                                <h3 class="threat-category-title">هجمات الشبكات</h3>
+                                
+                                <div class="threat-item">
+                                    <div class="threat-name"><i class="fas fa-network-wired"></i> هجمات حجب الخدمة (DDoS)</div>
+                                    <div class="threat-desc">إغراق الخادم المستهدف بكميات هائلة من الطلبات لتعطيل خدمته.</div>
+                                    <div class="threat-example">مثال: هجوم Dyn الذي عطل مواقع مثل Twitter، Netflix، Reddit (2016)</div>
+                                </div>
+                                
+                                <div class="threat-item">
+                                    <div class="threat-name"><i class="fas fa-user-secret"></i> هجوم الرجل في المنتصف (MitM)</div>
+                                    <div class="threat-desc">اعتراض الاتصالات بين طرفين للتنصت أو التلاعب بالبيانات.</div>
+                                    <div class="threat-example">مثال: استخدام نقاط WiFi وهمية في الأماكن العامة لسرقة بيانات المستخدمين</div>
+                                </div>
+                                
+                                <div class="threat-item">
+                                    <div class="threat-name"><i class="fas fa-wifi"></i> استغلال الثغرات (Exploits)</div>
+                                    <div class="threat-desc">استخدام نقاط ضعف في الأنظمة أو البرامج للوصول غير المصرح به.</div>
+                                    <div class="threat-example">مثال: استغلال ثغرة EternalBlue في بروتوكول SMB لنشر برامج الفدية</div>
+                                </div>
+                            </div>
+                            
+                            <div class="threat-category">
+                                <h3 class="threat-category-title">هجمات الهندسة الاجتماعية</h3>
+                                
+                                <div class="threat-item">
+                                    <div class="threat-name"><i class="fas fa-fish"></i> التصيد الاحتيالي (Phishing)</div>
+                                    <div class="threat-desc">خداع الضحايا لسرقة معلومات حساسة مثل كلمات المرور أو بيانات البطاقات.</div>
+                                    <div class="threat-example">مثال: رسائل بريد إلكتروني تزعم أنها من بنك وتطلب تحديث بيانات الحساب</div>
+                                </div>
+                                
+                                <div class="threat-item">
+                                    <div class="threat-name"><i class="fas fa-phone"></i> التصيد بالرسائل (Smishing/Vishing)</div>
+                                    <div class="threat-desc">هجمات تصيد عبر الرسائل النصية (SMS) أو المكالمات الصوتية.</div>
+                                    <div class="threat-example">مثال: مكالمات تزعم أنها من الدعم الفني وتطلب التحكم في الجهاز</div>
+                                </div>
+                                
+                                <div class="threat-item">
+                                    <div class="threat-name"><i class="fas fa-user-tie"></i> التصيد المستهدف (Spear Phishing)</div>
+                                    <div class="threat-desc">هجمات تصيد مصممة خصيصاً لشخص أو مؤسسة معينة بعد جمع معلومات عنها.</div>
+                                    <div class="threat-example">مثال: رسائل بريد إلكتروني شخصية لموظفين تنفيذيين لسرقة بيانات الشركة</div>
+                                </div>
+                            </div>
+                            
+                            <div class="cyber-video animate-pulse">
+                                <iframe src="https://www.youtube.com/embed/9U3IhLAnSxM" title="أنواع الهجمات السيبرانية" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                            </div>
+                            
+                            <div class="cyber-card warning">
+                                <h3 class="cyber-card-title"><i class="fas fa-exclamation-triangle"></i> أحدث التهديدات السيبرانية</h3>
+                                <p>يتطور مجال التهديدات السيبرانية باستمرار. هذه بعض أحدث التهديدات التي يجب الانتباه لها:</p>
+                                
+                                <ul class="cyber-list">
+                                    <li><strong>هجمات سلسلة التوريد:</strong> استهداف موردي البرامج للوصول إلى عملائهم (مثل هجوم SolarWinds)</li>
+                                    <li><strong>هجمات الذكاء الاصطناعي:</strong> استخدام تقنيات الذكاء الاصطناعي لتنفيذ هجمات أكثر ذكاءً</li>
+                                    <li><strong>هجمات إنترنت الأشياء (IoT):</strong> استغلال أجهزة إنترنت الأشياء غير المؤمنة لدخول الشبكات</li>
+                                    <li><strong>هجمات السحابة:</strong> استهداف البنية التحتية السحابية بسبب الانتشار الكبير للعمل عن بعد</li>
+                                    <li><strong>هجمات العملات المشفرة:</strong> سرقة العملات المشفرة أو استغلال تعدينها</li>
+                                    <li><strong>هجمات 5G:</strong> استغلال ثغرات في شبكات الجيل الخامس</li>
+                                    <li><strong>هجمات Deepfake:</strong> استخدام تقنيات التزييف العميق للاحتيال أو التضليل</li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <!-- تقنيات الحماية والدفاع -->
+                        <div class="cyber-section">
+                            <h2 class="cyber-section-title">تقنيات الحماية والدفاع السيبراني</h2>
+                            <p>لحماية الأنظمة والشبكات من الهجمات السيبرانية، هناك العديد من التقنيات والأدوات التي يمكن تطبيقها:</p>
+                            
+                            <div class="cyber-card">
+                                <h3 class="cyber-card-title"><i class="fas fa-shield-virus"></i> تقنيات الحماية الأساسية</h3>
+                                <p>هذه التقنيات تشكل الخط الأول للدفاع ضد الهجمات السيبرانية:</p>
+                                
+                                <div class="row mt-4">
+                                    <div class="col-md-4 mb-3">
+                                        <div class="domain-card">
+                                            <h4 class="domain-card-title"><i class="fas fa-firewall"></i> الجدران النارية (Firewalls)</h4>
+                                            <p>أنظمة تراقب وتتحكم في حركة مرور الشبكة بناءً على قواعد أمنية محددة.</p>
+                                            <div class="threat-example">أمثلة: pfSense، Cisco ASA، Windows Defender Firewall</div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4 mb-3">
+                                        <div class="domain-card">
+                                            <h4 class="domain-card-title"><i class="fas fa-bug"></i> مضادات الفيروسات (Antivirus)</h4>
+                                            <p>برامج تكشف عن البرمجيات الخبيثة وتمنعها من إصابة الأنظمة.</p>
+                                            <div class="threat-example">أمثلة: Kaspersky، Bitdefender، Windows Defender</div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4 mb-3">
+                                        <div class="domain-card">
+                                            <h4 class="domain-card-title"><i class="fas fa-user-lock"></i> أنظمة منع التسلل (IPS)</h4>
+                                            <p>تراقب الشبكة لاكتشاف ومنع محاولات الاختراق في الوقت الفعلي.</p>
+                                            <div class="threat-example">أمثلة: Snort، Suricata، Cisco Firepower</div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4 mb-3">
+                                        <div class="domain-card">
+                                            <h4 class="domain-card-title"><i class="fas fa-key"></i> التشفير (Encryption)</h4>
+                                            <p>تحويل البيانات إلى تنسيق غير مقروء إلا لمن لديهم مفتاح فك التشفير.</p>
+                                            <div class="threat-example">أمثلة: AES، RSA، TLS/SSL</div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4 mb-3">
+                                        <div class="domain-card">
+                                            <h4 class="domain-card-title"><i class="fas fa-user-check"></i> المصادقة متعددة العوامل (MFA)</h4>
+                                            <p>تطلب أكثر من طريقة واحدة لإثبات الهوية قبل منح الوصول.</p>
+                                            <div class="threat-example">أمثلة: Google Authenticator، Microsoft Authenticator، YubiKey</div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4 mb-3">
+                                        <div class="domain-card">
+                                            <h4 class="domain-card-title"><i class="fas fa-cloud"></i> النسخ الاحتياطي (Backup)</h4>
+                                            <p>إنشاء نسخ من البيانات المهمة لاستعادتها في حالة فقدانها.</p>
+                                            <div class="threat-example">أمثلة: Acronis، Veeam، Windows Backup</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="cyber-card">
+                                <h3 class="cyber-card-title"><i class="fas fa-user-shield"></i> أفضل ممارسات الأمن السيبراني للأفراد</h3>
+                                <p>يمكن للأفراد اتباع هذه الممارسات لحماية أنفسهم في العالم الرقمي:</p>
+                                
+                                <ol class="mt-3">
+                                    <li><strong>استخدم كلمات مرور قوية:</strong> استخدم كلمات مرور فريدة ومعقدة لكل حساب.
+                                        <div class="threat-example mt-2">استخدم مدير كلمات مرور مثل LastPass أو 1Password</div>
+                                    </li>
+                                    
+                                    <li><strong>فعل المصادقة متعددة العوامل:</strong> أضف طبقة حماية إضافية لحساباتك المهمة.
+                                        <div class="threat-example mt-2">استخدم تطبيقات مثل Google Authenticator أو مفاتيح أجهزة مثل YubiKey</div>
+                                    </li>
+                                    
+                                    <li><strong>حافظ على تحديث البرامج:</strong> ثبّت التحديثات الأمنية فور توفرها.
+                                        <div class="threat-example mt-2">فعل التحديث التلقائي في نظام التشغيل والتطبيقات</div>
+                                    </li>
+                                    
+                                    <li><strong>كن حذراً من المرفقات والروابط:</strong> لا تفتح مرفقات أو تنقر على روابط من مصادر غير موثوقة.
+                                        <div class="threat-example mt-2">تحقق من عنوان البريد الإلكتروني وعنوان URL قبل النقر</div>
+                                    </li>
+                                    
+                                    <li><strong>استخدم شبكات VPN:</strong> خاصة عند استخدام شبكات WiFi عامة.
+                                        <div class="threat-example mt-2">خدمات مثل NordVPN أو ExpressVPN توفر تشفيراً قوياً</div>
+                                    </li>
+                                    
+                                    <li><strong>احذر من مشاركة المعلومات الشخصية:</strong> قلل من المعلومات الشخصية التي تشاركها على الإنترنت.
+                                        <div class="threat-example mt-2">تجنب مشاركة تفاصيل مثل تاريخ الميلاد الكامل أو العنوان</div>
+                                    </li>
+                                    
+                                    <li><strong>قم بعمل نسخ احتياطية:</strong> احفظ نسخاً من بياناتك المهمة في مكان آمن.
+                                        <div class="threat-example mt-2">استخدم خدمات سحابية مثل Google Drive أو أقراص صلبة خارجية</div>
+                                    </li>
+                                </ol>
+                            </div>
+                            
+                            <div class="cyber-card">
+                                <h3 class="cyber-card-title"><i class="fas fa-building"></i> أفضل ممارسات الأمن السيبراني للمؤسسات</h3>
+                                <p>المؤسسات تحتاج إلى نهج أكثر شمولية لحماية بياناتها وبنيتها التحتية:</p>
+                                
+                                <div class="row mt-4">
+                                    <div class="col-md-6 mb-3">
+                                        <div class="d-flex">
+                                            <div class="me-3 text-primary">
+                                                <i class="fas fa-chess-board fa-2x"></i>
+                                            </div>
+                                            <div>
+                                                <h5>إطار عمل الأمن السيبراني</h5>
+                                                <p class="text-muted">تبني إطار عمل معترف به مثل NIST CSF أو ISO 27001</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <div class="d-flex">
+                                            <div class="me-3 text-primary">
+                                                <i class="fas fa-users fa-2x"></i>
+                                            </div>
+                                            <div>
+                                                <h5>التدريب والتوعية</h5>
+                                                <p class="text-muted">تدريب الموظفين بانتظام على الممارسات الأمنية</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <div class="d-flex">
+                                            <div class="me-3 text-primary">
+                                                <i class="fas fa-lock fa-2x"></i>
+                                            </div>
+                                            <div>
+                                                <h5>إدارة الهوية والوصول</h5>
+                                                <p class="text-muted">تطبيق مبدأ أقل صلاحية (Least Privilege)</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <div class="d-flex">
+                                            <div class="me-3 text-primary">
+                                                <i class="fas fa-shield-alt fa-2x"></i>
+                                            </div>
+                                            <div>
+                                                <h5>الحماية الطبقة</h5>
+                                                <p class="text-muted">تطبيق دفاع متعدد الطبقات (Defense in Depth)</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <div class="d-flex">
+                                            <div class="me-3 text-primary">
+                                                <i class="fas fa-eye fa-2x"></i>
+                                            </div>
+                                            <div>
+                                                <h5>المراقبة المستمرة</h5>
+                                                <p class="text-muted">تطبيق حلول SIEM للكشف عن التهديدات</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <div class="d-flex">
+                                            <div class="me-3 text-primary">
+                                                <i class="fas fa-first-aid fa-2x"></i>
+                                            </div>
+                                            <div>
+                                                <h5>خطة الاستجابة للحوادث</h5>
+                                                <p class="text-muted">إعداد وتنفيذ خطة واضحة للاستجابة للحوادث</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="code-block mt-3">
+                                    <div class="code-header">
+                                        <span class="code-language">Terminal</span>
+                                        <button class="copy-btn">نسخ الكود</button>
+                                    </div>
+                                    <pre><code class="language-bash"># مثال: فحص أساسي للأمان على خادم لينكس
+
+# 1. التحقق من التحديثات الأمنية المعلقة
+sudo apt update
+sudo apt list --upgradable
+
+# 2. التحقق من المنافذ المفتوحة
+sudo netstat -tulnp
+sudo ss -tulnp
+
+# 3. التحقق من المستخدمين ذوي الصلاحيات
+sudo grep -Po '^sudo.+:\K.*$' /etc/group
+
+# 4. التحقق من جدار الحماية
+sudo ufw status verbose
+
+# 5. التحقق من تسجيلات الدخول الأخيرة
+last -n 10
+
+# 6. التحقق من عمليات cron
+sudo cat /etc/crontab
+sudo ls -la /etc/cron.*</code></pre>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- اختبار الاختراق الأخلاقي -->
+                        <div class="cyber-section">
+                            <h2 class="cyber-section-title">اختبار الاختراق الأخلاقي</h2>
+                            <p>اختبار الاختراق الأخلاقي هو ممارسة اختبار أنظمة الكمبيوتر أو الشبكات أو تطبيقات الويب لاكتشاف الثغرات الأمنية التي يمكن أن يستغلها المخترقون.</p>
+                            
+                            <div class="cyber-card">
+                                <h3 class="cyber-card-title"><i class="fas fa-user-secret"></i> مراحل اختبار الاختراق</h3>
+                                <p>يتبع اختبار الاختراق الأخلاقي منهجية محددة تتكون من عدة مراحل:</p>
+                                
+                                <div class="row mt-4">
+                                    <div class="col-md-4 mb-3">
+                                        <div class="domain-card">
+                                            <h4 class="domain-card-title"><i class="fas fa-search"></i> 1. جمع المعلومات</h4>
+                                            <p>جمع أكبر قدر ممكن من المعلومات عن الهدف باستخدام تقنيات مثل OSINT.</p>
+                                            <div class="threat-example">أدوات: Maltego، theHarvester، Recon-ng</div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4 mb-3">
+                                        <div class="domain-card">
+                                            <h4 class="domain-card-title"><i class="fas fa-fingerprint"></i> 2. المسح والاستكشاف</h4>
+                                            <p>اكتشاف الأنظمة والخدمات المفتوحة وتحديد الإصدارات والثغرات المحتملة.</p>
+                                            <div class="threat-example">أدوات: Nmap، Nessus، OpenVAS</div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4 mb-3">
+                                        <div class="domain-card">
+                                            <h4 class="domain-card-title"><i class="fas fa-door-open"></i> 3. استغلال الثغرات</h4>
+                                            <p>استغلال الثغرات المكتسبة للوصول إلى الأنظمة أو البيانات.</p>
+                                            <div class="threat-example">أدوات: Metasploit، SQLmap، Burp Suite</div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <div class="domain-card">
+                                            <h4 class="domain-card-title"><i class="fas fa-user-shield"></i> 4. الحفاظ على الوصول</h4>
+                                            <p>ضمان القدرة على استعادة الوصول إلى النظام حتى بعد إغلاق الثغرة.</p>
+                                            <div class="threat-example">أدوات: Cobalt Strike، Empire، PowerSploit</div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <div class="domain-card">
+                                            <h4 class="domain-card-title"><i class="fas fa-file-alt"></i> 5. إعداد التقارير</h4>
+                                            <p>توثيق النتائج وتقديم توصيات لمعالجة الثغرات المكتشفة.</p>
+                                            <div class="threat-example">أدوات: Dradis، Faraday، Metasploit Pro</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="cyber-card">
+                                <h3 class="cyber-card-title"><i class="fas fa-tools"></i> أدوات اختبار الاختراق الأخلاقي</h3>
+                                <p>هذه بعض أشهر الأدوات المستخدمة في اختبار الاختراق الأخلاقي:</p>
+                                
+                                <div class="row mt-4">
+                                    <div class="col-md-4 mb-3">
+                                        <div class="d-flex">
+                                            <div class="me-3 text-primary">
+                                                <i class="fas fa-project-diagram fa-2x"></i>
+                                            </div>
+                                            <div>
+                                                <h5>Metasploit Framework</h5>
+                                                <p class="text-muted">إطار عمل متكامل لتطوير وتنفيذ exploits ضد أهداف بعيدة.</p>
+                                                <div class="threat-example">sudo msfconsole</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4 mb-3">
+                                        <div class="d-flex">
+                                            <div class="me-3 text-primary">
+                                                <i class="fas fa-network-wired fa-2x"></i>
+                                            </div>
+                                            <div>
+                                                <h5>Nmap</h5>
+                                                <p class="text-muted">أداة مسح الشبكات لاكتشاف الأجهزة والخدمات المفتوحة.</p>
+                                                <div class="threat-example">nmap -sV -A target.com</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4 mb-3">
+                                        <div class="d-flex">
+                                            <div class="me-3 text-primary">
+                                                <i class="fas fa-code fa-2x"></i>
+                                            </div>
+                                            <div>
+                                                <h5>Burp Suite</h5>
+                                                <p class="text-muted">منصة متكاملة لاختبار أمان تطبيقات الويب.</p>
+                                                <div class="threat-example">burpsuite</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4 mb-3">
+                                        <div class="d-flex">
+                                            <div class="me-3 text-primary">
+                                                <i class="fas fa-database fa-2x"></i>
+                                            </div>
+                                            <div>
+                                                <h5>SQLmap</h5>
+                                                <p class="text-muted">أداة لاكتشاف واستغلال ثغرات SQL Injection.</p>
+                                                <div class="threat-example">sqlmap -u "http://target.com/page?id=1" --dbs</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4 mb-3">
+                                        <div class="d-flex">
+                                            <div class="me-3 text-primary">
+                                                <i class="fas fa-wifi fa-2x"></i>
+                                            </div>
+                                            <div>
+                                                <h5>Aircrack-ng</h5>
+                                                <p class="text-muted">مجموعة أدوات لاختبار أمان الشبكات اللاسلكية.</p>
+                                                <div class="threat-example">airmon-ng start wlan0</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4 mb-3">
+                                        <div class="d-flex">
+                                            <div class="me-3 text-primary">
+                                                <i class="fas fa-user-secret fa-2x"></i>
+                                            </div>
+                                            <div>
+                                                <h5>Social Engineering Toolkit (SET)</h5>
+                                                <p class="text-muted">إطار عمل لإنشاء هجمات الهندسة الاجتماعية.</p>
+                                                <div class="threat-example">setoolkit</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="cyber-card important">
+                                <h3 class="cyber-card-title"><i class="fas fa-gavel"></i> القوانين والأخلاقيات في اختبار الاختراق</h3>
+                                <p>اختبار الاختراق الأخلاقي يجب أن يتم ضمن إطار قانوني وأخلاقي صارم:</p>
+                                
+                                <ul class="cyber-list">
+                                    <li><strong>الحصول على إذن كتابي:</strong> يجب الحصول على موافقة خطية من مالك النظام قبل إجراء أي اختبار.</li>
+                                    <li><strong>الالتزام بنطاق الاختبار:</strong> الالتزام الصارم بالنطاق المتفق عليه في العقد.</li>
+                                    <li><strong>حماية البيانات:</strong> عدم الكشف عن أي معلومات حساسة تم الحصول عليها أثناء الاختبار.</li>
+                                    <li><strong>عدم التسبب في ضرر:</strong> تجنب أي إجراءات قد تسبب تعطيلاً للخدمات أو فقداناً للبيانات.</li>
+                                    <li><strong>الإبلاغ عن الثغرات:</strong> الإبلاغ الكامل عن جميع الثغرات المكتشفة بطرق آمنة.</li>
+                                    <li><strong>التعامل مع البيانات:</strong> حذف جميع البيانات التي تم الحصول عليها بعد انتهاء الاختبار.</li>
+                                    <li><strong>الالتزام بالقوانين:</strong> مثل قانون جرائم المعلوماتية وقوانين حماية البيانات.</li>
+                                </ul>
+                                
+                                <div class="alert alert-warning mt-3">
+                                    <i class="fas fa-exclamation-circle"></i> <strong>تحذير:</strong> إجراء اختبار اختراق دون إذن هو جريمة يعاقب عليها القانون في معظم الدول.
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- التنقل بين الدروس -->
+                        <div class="cyber-actions">
+                            <a href="#" class="btn btn-cyber btn-prev"><i class="fas fa-arrow-right"></i> الدرس السابق</a>
+                            <a href="#" class="btn btn-cyber btn-next">الدرس التالي <i class="fas fa-arrow-left"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Floating Action Button -->
+    <button class="fab animate__animated animate__fadeInUp animate__delay-3s" data-bs-toggle="tooltip" data-bs-placement="left" title="احصل على مساعدة">
+        <i class="fas fa-question"></i>
+    </button>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Tajawal Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+    <!-- AOS Animation -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <!-- Highlight.js for code syntax highlighting -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.7.0/highlight.min.js"></script>
+    <script>
+        // Initialize AOS animation
+        AOS.init({
+            duration: 800,
+            easing: 'ease-in-out',
+            once: true
+        });
+        
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+        
+        // Initialize tooltips
+        var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+        var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+            return new bootstrap.Tooltip(tooltipTriggerEl);
+        });
+        
+        // تنشيط عناصر القائمة الجانبية عند النقر
+        document.querySelectorAll('.sidebar-menu a').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                document.querySelectorAll('.sidebar-menu a').forEach(item => {
+                    item.classList.remove('active');
+                });
+                this.classList.add('active');
+                
+                // Scroll to section smoothly
+                const targetId = this.getAttribute('href');
+                if(targetId && targetId !== '#') {
+                    document.querySelector(targetId).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Simulate progress increase for demo
+        setTimeout(() => {
+            const progressBar = document.querySelector('.progress-bar');
+            if(progressBar.getAttribute('aria-valuenow') === '15') {
+                progressBar.style.width = '30%';
+                progressBar.setAttribute('aria-valuenow', '30');
+            }
+        }, 2000);
+        
+        // Copy code button functionality
+        document.querySelectorAll('.copy-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                const codeBlock = this.closest('.code-block');
+                const code = codeBlock.querySelector('code').textContent;
+                navigator.clipboard.writeText(code).then(() => {
+                    const originalText = this.textContent;
+                    this.textContent = 'تم النسخ!';
+                    setTimeout(() => {
+                        this.textContent = originalText;
+                    }, 2000);
+                });
+            });
+        });
+        
+        // Initialize syntax highlighting
+        hljs.highlightAll();
+    </script>
+</body>
+</html>

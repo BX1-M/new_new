@@ -1,0 +1,1371 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أساسيات الشبكات | أكاديمية الأمن السيبراني المتقدم</title>
+    <meta name="description" content="دورة متكاملة في أساسيات الشبكات للأمن السيبراني تشمل نموذج OSI، TCP/IP، الشبكات الافتراضية وأساليب حماية الشبكات">
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <!-- Animate.css -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #2563EB;
+            --primary-dark: #1E40AF;
+            --secondary-color: #10B981;
+            --secondary-dark: #059669;
+            --dark-color: #1E293B;
+            --darker-color: #0F172A;
+            --light-color: #F8FAFC;
+            --cyber-green: #00FF8F;
+            --cyber-blue: #00D1FF;
+            --cyber-purple: #8A2BE2;
+            --cyber-orange: #FF7D33;
+        }
+        
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: var(--light-color);
+            color: var(--dark-color);
+            line-height: 1.8;
+        }
+        
+        /* Navbar */
+        .navbar {
+            background: linear-gradient(135deg, var(--darker-color) 0%, var(--dark-color) 100%);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.2);
+            padding: 1rem 0;
+            transition: all 0.3s ease;
+        }
+        
+        .navbar.scrolled {
+            padding: 0.5rem 0;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+        
+        .navbar-brand {
+            font-weight: 800;
+            font-size: 1.6rem;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(90deg, var(--cyber-green), var(--cyber-blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-fill-color: transparent;
+        }
+        
+        .navbar-brand i {
+            margin-left: 0.5rem;
+            font-size: 1.8rem;
+        }
+        
+        .nav-link {
+            font-weight: 600;
+            margin: 0 0.75rem;
+            position: relative;
+            padding: 0.5rem 0;
+            color: rgba(255, 255, 255, 0.9);
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--cyber-green), var(--cyber-blue));
+            transition: width 0.3s ease;
+            border-radius: 3px;
+        }
+        
+        .nav-link:hover,
+        .nav-link:focus {
+            color: white;
+        }
+        
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 100%;
+            left: 0;
+        }
+        
+        .btn-outline-cyber {
+            border: 2px solid var(--cyber-green);
+            color: var(--cyber-green);
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-outline-cyber:hover {
+            background: var(--cyber-green);
+            color: var(--darker-color);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 255, 143, 0.3);
+        }
+        
+        /* Network Hero Section */
+        .network-hero {
+            background: linear-gradient(135deg, rgba(30, 41, 59, 0.95) 0%, rgba(15, 23, 42, 0.98) 100%), 
+                        url('https://images.unsplash.com/photo-1558494949-ef010cbdcc31?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80') no-repeat center center;
+            background-size: cover;
+            color: white;
+            padding: 8rem 0 5rem;
+            position: relative;
+            overflow: hidden;
+            clip-path: polygon(0 0, 100% 0, 100% 95%, 0 100%);
+            margin-bottom: -5rem;
+        }
+        
+        .network-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('image/network.jpg');
+          background-repeat: no-repeat;
+          background-position: center;
+            opacity: 0.15;
+            pointer-events: none;
+        }
+        
+        .network-hero-title {
+            font-size: 3.5rem;
+            font-weight: 900;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(90deg, var(--cyber-green), var(--cyber-blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-fill-color: transparent;
+            line-height: 1.2;
+            text-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .network-hero-subtitle {
+            font-size: 1.3rem;
+            opacity: 0.9;
+            margin-bottom: 2.5rem;
+            max-width: 700px;
+        }
+        
+        .network-breadcrumb {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 0.75rem 1.5rem;
+            border-radius: 50px;
+            display: inline-flex;
+            align-items: center;
+            margin-bottom: 2rem;
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .network-breadcrumb a {
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            font-weight: 500;
+        }
+        
+        .network-breadcrumb a:hover {
+            color: var(--cyber-green);
+            transform: translateX(-3px);
+        }
+        
+        .network-breadcrumb .separator {
+            margin: 0 0.75rem;
+            opacity: 0.6;
+            color: rgba(255, 255, 255, 0.5);
+        }
+        
+        .hero-cta {
+            display: flex;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        
+        .btn-hero {
+            padding: 0.9rem 2rem;
+            border-radius: 50px;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            font-size: 1.05rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .btn-hero i {
+            margin-left: 0.75rem;
+            font-size: 1.1rem;
+        }
+        
+        .btn-primary-hero {
+            background: linear-gradient(135deg, var(--cyber-green), var(--cyber-blue));
+            color: var(--darker-color);
+            border: none;
+        }
+        
+        .btn-primary-hero:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 255, 143, 0.4);
+            color: var(--darker-color);
+        }
+        
+        .btn-outline-hero {
+            border: 2px solid var(--cyber-blue);
+            color: var(--cyber-blue);
+            background: transparent;
+        }
+        
+        .btn-outline-hero:hover {
+            background: rgba(0, 209, 255, 0.1);
+            color: var(--cyber-blue);
+            transform: translateY(-5px);
+        }
+        
+        /* Network Content */
+        .network-content {
+            padding: 6rem 0 4rem;
+            position: relative;
+        }
+        
+        .network-content::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: radial-gradient(rgba(0, 255, 143, 0.05) 1px, transparent 1px);
+            background-size: 20px 20px;
+            opacity: 0.3;
+            pointer-events: none;
+            z-index: -1;
+        }
+        
+        .network-sidebar {
+            position: sticky;
+            top: 120px;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.08);
+            padding: 2rem;
+            height: fit-content;
+            border: 1px solid rgba(0, 0, 0, 0.03);
+            transition: all 0.3s ease;
+        }
+        
+        .network-sidebar:hover {
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.12);
+            transform: translateY(-5px);
+        }
+        
+        .sidebar-title {
+            font-size: 1.35rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            position: relative;
+            padding-bottom: 0.75rem;
+        }
+        
+        .sidebar-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 60px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--cyber-green), var(--cyber-blue));
+            border-radius: 2px;
+        }
+        
+        .sidebar-title i {
+            margin-left: 0.75rem;
+            font-size: 1.2rem;
+        }
+        
+        .sidebar-menu {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        
+        .sidebar-menu li {
+            margin-bottom: 0.75rem;
+            position: relative;
+        }
+        
+        .sidebar-menu a {
+            display: flex;
+            align-items: center;
+            padding: 0.9rem 1.25rem;
+            border-radius: 10px;
+            color: var(--dark-color);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            background: rgba(248, 250, 252, 0.5);
+            border: 1px solid rgba(0, 0, 0, 0.03);
+        }
+        
+        .sidebar-menu a:hover,
+        .sidebar-menu a.active {
+            background: linear-gradient(90deg, rgba(37, 99, 235, 0.1) 0%, rgba(16, 185, 129, 0.1) 100%);
+            color: var(--primary-dark);
+            border-color: rgba(37, 99, 235, 0.2);
+            transform: translateX(-5px);
+        }
+        
+        .sidebar-menu a.active {
+            box-shadow: 3px 0 0 0 var(--primary-color) inset;
+        }
+        
+        .sidebar-menu a i {
+            margin-left: 0.75rem;
+            font-size: 0.9rem;
+            color: var(--primary-color);
+        }
+        
+        .sidebar-menu a.active i {
+            color: var(--cyber-green);
+        }
+        
+        .progress-container {
+            background: rgba(248, 250, 252, 0.8);
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin-top: 2rem;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+        
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--dark-color);
+        }
+        
+        .progress {
+            height: 12px;
+            border-radius: 6px;
+            background: rgba(37, 99, 235, 0.1);
+            overflow: visible;
+        }
+        
+        .progress-bar {
+            background: linear-gradient(90deg, var(--cyber-green), var(--cyber-blue));
+            border-radius: 6px;
+            position: relative;
+            overflow: visible;
+            transition: width 1s ease-in-out;
+        }
+        
+        .progress-bar::after {
+            content: attr(aria-valuenow)'%';
+            position: absolute;
+            left: -40px;
+            top: -30px;
+            background: var(--primary-color);
+            color: white;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+        
+        .progress-bar::before {
+            content: '';
+            position: absolute;
+            left: -10px;
+            top: -6px;
+            width: 20px;
+            height: 20px;
+            background: var(--primary-color);
+            transform: rotate(45deg);
+            z-index: -1;
+        }
+        
+        .certificate-btn {
+            background: linear-gradient(135deg, var(--cyber-purple), var(--primary-color));
+            color: white;
+            border: none;
+            padding: 1rem;
+            border-radius: 10px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 1.5rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(138, 43, 226, 0.3);
+            width: 100%;
+        }
+        
+        .certificate-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(138, 43, 226, 0.4);
+            color: white;
+        }
+        
+        .certificate-btn i {
+            margin-left: 0.75rem;
+            font-size: 1.2rem;
+        }
+        
+        .network-main {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.08);
+            padding: 3rem;
+            border: 1px solid rgba(0, 0, 0, 0.03);
+            transition: all 0.3s ease;
+        }
+        
+        .network-main:hover {
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.12);
+        }
+        
+        .network-section {
+            margin-bottom: 4rem;
+        }
+        
+        .network-section-title {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 2rem;
+            color: var(--dark-color);
+            position: relative;
+            padding-bottom: 1rem;
+            line-height: 1.3;
+        }
+        
+        .network-section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 100px;
+            height: 5px;
+            background: linear-gradient(90deg, var(--cyber-green), var(--cyber-blue));
+            border-radius: 3px;
+        }
+        
+        .network-card {
+            background: linear-gradient(135deg, rgba(248, 250, 252, 0.8) 0%, rgba(255, 255, 255, 1) 100%);
+            border-radius: 14px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border-right: 5px solid var(--primary-color);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+            border-left: none;
+        }
+        
+        .network-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+        }
+        
+        .network-card.important {
+            border-right-color: var(--cyber-orange);
+            background: linear-gradient(135deg, rgba(255, 237, 230, 0.8) 0%, rgba(255, 255, 255, 1) 100%);
+        }
+        
+        .network-card.important .network-card-title {
+            color: var(--cyber-orange);
+        }
+        
+        .network-card-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1.25rem;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+        }
+        
+        .network-card-title i {
+            margin-left: 0.75rem;
+            font-size: 1.3rem;
+        }
+        
+        .osi-model {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            margin: 3rem 0;
+        }
+        
+        .osi-layer {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            padding: 2rem;
+            position: relative;
+            border: 1px solid rgba(0, 0, 0, 0.03);
+            transition: all 0.3s ease;
+            overflow: hidden;
+        }
+        
+        .osi-layer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 5px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--cyber-green), var(--cyber-blue));
+        }
+        
+        .osi-layer:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        }
+        
+        .osi-layer-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.25rem;
+        }
+        
+        .osi-layer-number {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 1.3rem;
+            flex-shrink: 0;
+            box-shadow: 0 5px 15px rgba(37, 99, 235, 0.3);
+        }
+        
+        .osi-layer-name {
+            font-weight: 800;
+            font-size: 1.3rem;
+            color: var(--dark-color);
+            flex-grow: 1;
+            margin-right: 1.5rem;
+        }
+        
+        .osi-layer-desc {
+            color: var(--dark-color);
+            opacity: 0.9;
+            line-height: 1.9;
+        }
+        
+        .network-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin: 2.5rem 0;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        }
+        
+        .network-table th {
+            background: linear-gradient(135deg, var(--primary-color), var(--cyber-purple));
+            color: white;
+            padding: 1.25rem;
+            text-align: right;
+            font-weight: 700;
+            border: none;
+        }
+        
+        .network-table td {
+            padding: 1.25rem;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+            background: white;
+            transition: all 0.3s ease;
+        }
+        
+        .network-table tr:last-child td {
+            border-bottom: none;
+        }
+        
+        .network-table tr:nth-child(even) td {
+            background: rgba(248, 250, 252, 0.7);
+        }
+        
+        .network-table tr:hover td {
+            background: rgba(37, 99, 235, 0.05);
+            transform: scale(1.01);
+        }
+        
+        .network-img {
+            width: 100%;
+            border-radius: 16px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+            margin: 2.5rem 0;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+        
+        .network-img:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+        }
+        
+        .network-img-caption {
+            text-align: center;
+            font-size: 0.9rem;
+            color: rgba(30, 41, 59, 0.7);
+            margin-top: -1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .network-video {
+            width: 100%;
+            border-radius: 16px;
+            overflow: hidden;
+            margin: 2.5rem 0;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            background: var(--darker-color);
+        }
+        
+        .network-video:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+        }
+        
+        .network-video iframe {
+            width: 100%;
+            height: 500px;
+            border: none;
+            display: block;
+        }
+        
+        .network-list {
+            list-style-type: none;
+            padding: 0;
+            margin: 1.5rem 0;
+        }
+        
+        .network-list li {
+            padding: 0.75rem 0;
+            padding-right: 2rem;
+            position: relative;
+            border-bottom: 1px dashed rgba(0, 0, 0, 0.1);
+        }
+        
+        .network-list li::before {
+            content: '\f00c';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            position: absolute;
+            right: 0;
+            top: 0.75rem;
+            color: var(--cyber-green);
+        }
+        
+        .network-actions {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(0, 0, 0, 0.05);
+        }
+        
+        .btn-network {
+            padding: 1rem 2rem;
+            border-radius: 12px;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            font-size: 1.05rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .btn-network i {
+            margin-left: 0.75rem;
+            font-size: 1.1rem;
+        }
+        
+        .btn-prev {
+            background: rgba(37, 99, 235, 0.1);
+            color: var(--primary-color);
+        }
+        
+        .btn-prev:hover {
+            background: rgba(37, 99, 235, 0.2);
+            transform: translateX(-5px);
+        }
+        
+        .btn-next {
+            background: linear-gradient(135deg, var(--primary-color), var(--cyber-purple));
+            color: white;
+        }
+        
+        .btn-next:hover {
+            background: linear-gradient(135deg, var(--primary-dark), var(--cyber-purple));
+            transform: translateX(5px);
+        }
+        
+        /* Tooltip */
+        .tooltip-inner {
+            background: var(--darker-color);
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            font-family: 'Tajawal', sans-serif;
+        }
+        
+        .bs-tooltip-auto[data-popper-placement^=top] .tooltip-arrow::before, 
+        .bs-tooltip-top .tooltip-arrow::before {
+            border-top-color: var(--darker-color);
+        }
+        
+        /* Floating Action Button */
+        .fab {
+            position: fixed;
+            bottom: 2rem;
+            left: 2rem;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--cyber-green), var(--cyber-blue));
+            color: var(--darker-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            box-shadow: 0 10px 30px rgba(0, 255, 143, 0.3);
+            z-index: 1000;
+            transition: all 0.3s ease;
+            border: none;
+        }
+        
+        .fab:hover {
+            transform: translateY(-5px) scale(1.1);
+            box-shadow: 0 15px 40px rgba(0, 255, 143, 0.4);
+            color: var(--darker-color);
+        }
+        
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .network-hero-title {
+                font-size: 3rem;
+            }
+            
+            .network-sidebar {
+                padding: 1.5rem;
+            }
+        }
+        
+        @media (max-width: 992px) {
+            .network-hero {
+                padding: 7rem 0 4rem;
+                clip-path: polygon(0 0, 100% 0, 100% 97%, 0 100%);
+                margin-bottom: -3rem;
+            }
+            
+            .network-hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .network-sidebar {
+                margin-bottom: 2rem;
+                position: static;
+            }
+            
+            .network-video iframe {
+                height: 400px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .network-hero {
+                padding: 6rem 0 3rem;
+                text-align: center;
+            }
+            
+            .network-hero-title {
+                font-size: 2.2rem;
+            }
+            
+            .network-hero-subtitle {
+                margin-left: auto;
+                margin-right: auto;
+            }
+            
+            .hero-cta {
+                justify-content: center;
+            }
+            
+            .network-section-title {
+                font-size: 1.7rem;
+            }
+            
+            .network-main {
+                padding: 2rem;
+            }
+            
+            .network-video iframe {
+                height: 350px;
+            }
+            
+            .network-actions {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .btn-network {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .network-hero-title {
+                font-size: 1.9rem;
+            }
+            
+            .network-hero-subtitle {
+                font-size: 1.1rem;
+            }
+            
+            .network-breadcrumb {
+                padding: 0.5rem 1rem;
+                font-size: 0.9rem;
+            }
+            
+            .network-section-title {
+                font-size: 1.5rem;
+            }
+            
+            .network-card {
+                padding: 1.5rem;
+            }
+            
+            .network-card-title {
+                font-size: 1.3rem;
+            }
+            
+            .osi-layer-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .osi-layer-number {
+                margin-bottom: 1rem;
+            }
+            
+            .network-video iframe {
+                height: 250px;
+            }
+            
+            .fab {
+                width: 50px;
+                height: 50px;
+                font-size: 1.2rem;
+                bottom: 1.5rem;
+                left: 1.5rem;
+            }
+        }
+        
+        /* Animations */
+        .animate-float {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+        
+        .animate-pulse {
+            animation: pulse 2s ease infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+    <!-- شريط التنقل -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-shield-alt"></i>أكاديمية الأمن السيبراني
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html"><i class="fas fa-home"></i> الرئيسية</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="Networking.html"><i class="fas fa-network-wired"></i> الشبكات</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="python.html"><i class="fab fa-python"></i> البرمجة</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="kali.html"><i class="fab fa-linux"></i> كالي لينكس</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="syber.html"><i class="fas fa-lock"></i> الأمن السيبراني</a>
+                    </li>
+                    <li class="nav-item d-lg-none mt-2">
+                        <a href="login.html" class="btn btn-outline-cyber w-100"><i class="fas fa-sign-in-alt"></i> تسجيل الدخول</a>
+                    </li>
+                </ul>
+                <div class="d-flex ms-3 d-none d-lg-block">
+                    <a href="login.html" class="btn btn-outline-cyber"><i class="fas fa-sign-in-alt"></i> تسجيل الدخول</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- قسم البطل -->
+    <section class="network-hero">
+        <div class="container">
+            <div class="network-breadcrumb animate__animated animate__fadeIn">
+                <a href="index.html"><i class="fas fa-home"></i> الرئيسية</a>
+                <span class="separator"><i class="fas fa-chevron-left"></i></span>
+                <a href="courses.html"><i class="fas fa-graduation-cap"></i> المسارات التعليمية</a>
+                <span class="separator"><i class="fas fa-chevron-left"></i></span>
+                <a href="#"><i class="fas fa-network-wired"></i> أساسيات الشبكات</a>
+            </div>
+            <h1 class="network-hero-title animate__animated animate__fadeInUp">أساسيات الشبكات للأمن السيبراني</h1>
+            <p class="network-hero-subtitle animate__animated animate__fadeInUp animate__delay-1s">إتقان المفاهيم الأساسية للشبكات هو حجر الزاوية في مجال الأمن السيبراني. تعمق في فهم نموذج OSI، بروتوكولات TCP/IP، أنظمة التوجيه، الشبكات الافتراضية وتقنيات الحماية المتقدمة.</p>
+            
+            <div class="hero-cta animate__animated animate__fadeInUp animate__delay-2s">
+                <a href="#course-content" class="btn btn-primary-hero">
+                    <i class="fas fa-play"></i> ابدأ التعلم الآن
+                </a>
+                <a href="#course-features" class="btn btn-outline-hero">
+                    <i class="fas fa-info-circle"></i> مميزات الدورة
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- محتوى الشبكات -->
+    <section class="network-content" id="course-content">
+        <div class="container">
+            <div class="row">
+                <!-- القائمة الجانبية -->
+                <div class="col-lg-3">
+                    <div class="network-sidebar" data-aos="fade-up">
+                        <h3 class="sidebar-title"><i class="fas fa-list-ul"></i> محتويات الدورة</h3>
+                        <ul class="sidebar-menu">
+                            <li><a href="#" class="active"><i class="fas fa-play-circle"></i> مقدمة في الشبكات</a></li>
+                            <li><a href="#"><i class="fas fa-layer-group"></i> نموذج OSI</a></li>
+                            <li><a href="#"><i class="fas fa-project-diagram"></i> بروتوكول TCP/IP</a></li>
+                            <li><a href="#"><i class="fas fa-network-wired"></i> أنواع الشبكات</a></li>
+                            <li><a href="#"><i class="fas fa-server"></i> عنوان IP و DNS</a></li>
+                            <li><a href="#"><i class="fas fa-lock"></i> الشبكات الافتراضية VPN</a></li>
+                            <li><a href="#"><i class="fas fa-shield-alt"></i> أمان الشبكات</a></li>
+                            <li><a href="#"><i class="fas fa-tasks"></i> اختبار المعلومات</a></li>
+                        </ul>
+                        
+                        <div class="progress-container" data-aos="fade-up" data-aos-delay="100">
+                            <h3 class="sidebar-title"><i class="fas fa-chart-line"></i> تقدمك</h3>
+                            <div class="progress-label">
+                                <span>إتمام الدورة</span>
+                                <span>25%</span>
+                            </div>
+                            <div class="progress mb-3">
+                                <div class="progress-bar" role="progressbar" style="width: 25%;" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100"></div>
+                            </div>
+                            
+                            <button class="certificate-btn" data-bs-toggle="tooltip" data-bs-placement="top" title="ستصبح الشهادة متاحة بعد إتمام 100% من الدورة">
+                                <i class="fas fa-certificate"></i> شهادة الإنجاز
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="network-sidebar mt-4" data-aos="fade-up" data-aos-delay="200" id="course-features">
+                        <h3 class="sidebar-title"><i class="fas fa-star"></i> مميزات الدورة</h3>
+                        <ul class="sidebar-menu">
+                            <li><a href="#"><i class="fas fa-video"></i> 15 ساعة فيديو تعليمي</a></li>
+                            <li><a href="#"><i class="fas fa-file-alt"></i> 50 مصدر للتحميل</a></li>
+                            <li><a href="#"><i class="fas fa-mobile-alt"></i> متاح على جميع الأجهزة</a></li>
+                            <li><a href="#"><i class="fas fa-infinity"></i> وصول مدى الحياة</a></li>
+                            <li><a href="#"><i class="fas fa-question-circle"></i> دعم فني متخصص</a></li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- المحتوى الرئيسي -->
+                <div class="col-lg-9">
+                    <div class="network-main" data-aos="fade-up" data-aos-delay="300">
+                        <!-- مقدمة في الشبكات -->
+                        <div class="network-section">
+                            <h2 class="network-section-title">مقدمة في الشبكات للأمن السيبراني</h2>
+                            <p>في عالم يعتمد بشكل متزايد على الاتصال الرقمي، أصبح فهم الشبكات أمراً حيوياً لأي محترف في مجال الأمن السيبراني. الشبكات هي نظام الأوعية الدموية للعالم الرقمي، حيث تنقل البيانات والمعلومات بين الأجهزة والأنظمة. بدون فهم عميق لكيفية عمل الشبكات، يصبح من المستحيل حمايتها بشكل فعال من التهديدات الأمنية.</p>
+                            
+                            <div class="network-card">
+                                <h3 class="network-card-title"><i class="fas fa-question-circle"></i> ما هي الشبكة؟</h3>
+                                <p>الشبكة هي نظام معقد يربط بين أجهزة متعددة (حواسيب، خوادم، أجهزة شبكة، أجهزة IoT) لتمكين تبادل البيانات والموارد. في سياق الأمن السيبراني، لا يكفي فهم كيفية عمل الشبكات، بل يجب أيضاً فهم كيفية استغلال الثغرات الأمنية فيها وكيفية حمايتها.</p>
+                                <p class="mt-3">تتكون الشبكات الحديثة من عدة مكونات أساسية:</p>
+                                <ul class="network-list">
+                                    <li>الأجهزة الطرفية (الحواسيب، الهواتف، الأجهزة الذكية)</li>
+                                    <li>أجهزة الشبكة (الراوترات، السويتشات، الجدران النارية)</li>
+                                    <li>الوسائط الناقلة (الكابلات، الاتصالات اللاسلكية)</li>
+                                    <li>البروتوكولات (قواعد اتصال تحكم بنقل البيانات)</li>
+                                    <li>الخدمات (DNS، DHCP، أنظمة المصادقة)</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="network-card important">
+                                <h3 class="network-card-title"><i class="fas fa-exclamation-triangle"></i> لماذا تعلم الشبكات ضروري للأمن السيبراني؟</h3>
+                                <p>فهم الشبكات ليس مجرد مهارة تكميلية للأمن السيبراني، بل هو أساس لا غنى عنه. إليك الأسباب الرئيسية:</p>
+                                
+                                <div class="row mt-4">
+                                    <div class="col-md-6 mb-3">
+                                        <div class="d-flex">
+                                            <div class="me-3 text-primary">
+                                                <i class="fas fa-bug fa-2x"></i>
+                                            </div>
+                                            <div>
+                                                <h5>تحليل الثغرات الأمنية</h5>
+                                                <p class="text-muted">فهم الشبكات يساعد في تحديد نقاط الضعف في بنيتها مثل المنافذ المفتوحة، خدمات غير آمنة، أو أجهزة غير محمية.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <div class="d-flex">
+                                            <div class="me-3 text-primary">
+                                                <i class="fas fa-shield-alt fa-2x"></i>
+                                            </div>
+                                            <div>
+                                                <h5>تنفيذ الحماية</h5>
+                                                <p class="text-muted">المعرفة الشبكية ضرورية لتطبيق الجدران النارية، أنظمة كشف التسلل، وشبكات VPN بشكل فعال.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <div class="d-flex">
+                                            <div class="me-3 text-primary">
+                                                <i class="fas fa-search fa-2x"></i>
+                                            </div>
+                                            <div>
+                                                <h5>مراقبة حركة الشبكة</h5>
+                                                <p class="text-muted">تمكنك من تحليل حركة البيانات لاكتشاف أنماط غير عادية قد تشير إلى هجمات أو اختراقات.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <div class="d-flex">
+                                            <div class="me-3 text-primary">
+                                                <i class="fas fa-project-diagram fa-2x"></i>
+                                            </div>
+                                            <div>
+                                                <h5>استجابة للحوادث</h5>
+                                                <p class="text-muted">عند حدوث اختراق، يساعد فهم الشبكات في تتبع مصدر الهجوم واحتواء الضرر بسرعة.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="شبكة كمبيوتر متقدمة" class="network-img animate-float">
+                            <p class="network-img-caption">شبكات الكمبيوتر الحديثة هي أساس الاتصالات الرقمية في العصر الحالي</p>
+                            
+                            <h3 class="mt-4">المفاهيم الأساسية للشبكات في الأمن السيبراني:</h3>
+                            <div class="table-responsive">
+                                <table class="network-table">
+                                    <thead>
+                                        <tr>
+                                            <th>المفهوم</th>
+                                            <th>الوصف</th>
+                                            <th>أهميته للأمن</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>عنوان IP</td>
+                                            <td>هوية الجهاز على الشبكة</td>
+                                            <td>تتبع الأجهزة، تحديد مصادر الهجمات</td>
+                                        </tr>
+                                        <tr>
+                                            <td>المنافذ (Ports)</td>
+                                            <td>قنوات اتصال للتطبيقات</td>
+                                            <td>إدارة الوصول، كشف الخدمات المعرضة للخطر</td>
+                                        </tr>
+                                        <tr>
+                                            <td>بروتوكول TCP/IP</td>
+                                            <td>لغة التواصل بين الأجهزة</td>
+                                            <td>تحليل الحزم، كشف الهجمات الشبكية</td>
+                                        </tr>
+                                        <tr>
+                                            <td>نظام DNS</td>
+                                            <td>تحويل الأسماء إلى عناوين IP</td>
+                                            <td>حماية من هجمات التسمم، اختراقات DNS</td>
+                                        </tr>
+                                        <tr>
+                                            <td>الشبكات الافتراضية VPN</td>
+                                            <td>اتصالات مشفرة عبر الإنترنت</td>
+                                            <td>حماية الخصوصية، تأمين الاتصالات</td>
+                                        </tr>
+                                        <tr>
+                                            <td>الجدران النارية</td>
+                                            <td>نظم فلترة حركة الشبكة</td>
+                                            <td>الخط الدفاعي الأول ضد الهجمات</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        
+                        <!-- نموذج OSI -->
+                        <div class="network-section">
+                            <h2 class="network-section-title">نموذج OSI: البنية الأساسية للشبكات</h2>
+                            <p>نموذج OSI (Open Systems Interconnection) هو إطار نظري طورته المنظمة الدولية للمعايير (ISO) لوصف كيفية انتقال البيانات في الشبكة. هذا النموذج يقسم عملية الاتصال إلى 7 طبقات، كل منها مسؤولة عن وظيفة محددة. فهم هذا النموذج ضروري لأي محترف أمن سيبراني لأنه يساعد في:</p>
+                            
+                            <ul class="network-list">
+                                <li>تحديد نقاط الضعف المحتملة في كل طبقة</li>
+                                <li>فهم كيفية تنفيذ الهجمات المختلفة</li>
+                                <li>تطبيق إجراءات الحماية المناسبة لكل مستوى</li>
+                                <li>تحليل حركة الشبكة بشكل منهجي</li>
+                                <li>تصميم أنظمة أمنية شاملة</li>
+                            </ul>
+                            
+                            <div class="osi-model">
+                                <!-- الطبقة 7 -->
+                                <div class="osi-layer" data-aos="fade-left">
+                                    <div class="osi-layer-header">
+                                        <div class="osi-layer-number">7</div>
+                                        <div class="osi-layer-name">طبقة التطبيقات (Application)</div>
+                                    </div>
+                                    <p class="osi-layer-desc">الواجهة المباشرة مع المستخدم حيث تعمل التطبيقات مثل متصفحات الويب وبرامج البريد الإلكتروني. في الأمن السيبراني، هذه الطبقة معرضة لهجمات مثل حقن SQL، XSS، وهجمات التصيد. بروتوكولات مثل HTTP, FTP, SMTP تعمل هنا. إجراءات الحماية تشمل جدران نارية لتطبيقات الويب (WAF)، فحص المدخلات، واستخدام HTTPS.</p>
+                                </div>
+                                
+                                <!-- الطبقة 6 -->
+                                <div class="osi-layer" data-aos="fade-left" data-aos-delay="100">
+                                    <div class="osi-layer-header">
+                                        <div class="osi-layer-number">6</div>
+                                        <div class="osi-layer-name">طبقة العرض (Presentation)</div>
+                                    </div>
+                                    <p class="osi-layer-desc">مسؤولة عن تنسيق البيانات، تشفيرها وفك تشفيرها، وضغطها. تشفير SSL/TLS يعمل في هذه الطبقة. الثغرات هنا تشمل ضعف التشفير، هجمات downgrade، واستغلال الثغرات في تنفيذ التشفير. الحماية تتضمن استخدام أحدث بروتوكولات التشفير مثل TLS 1.3، وتعطيل البروتوكولات القديمة غير الآمنة.</p>
+                                </div>
+                                
+                                <!-- الطبقة 5 -->
+                                <div class="osi-layer" data-aos="fade-left" data-aos-delay="200">
+                                    <div class="osi-layer-header">
+                                        <div class="osi-layer-number">5</div>
+                                        <div class="osi-layer-name">طبقة الجلسة (Session)</div>
+                                    </div>
+                                    <p class="osi-layer-desc">تنشئ وتدير وتنهي الاتصالات بين التطبيقات. هجمات مثل اختطاف الجلسة (Session Hijacking) تستهدف هذه الطبقة. بروتوكولات مثل NetBIOS تعمل هنا. إجراءات الحماية تشمل استخدام tokens آمنة للجلسات، تقييد مدة الجلسات، وإعادة إنشاء معرّف الجلسة بعد المصادقة.</p>
+                                </div>
+                                
+                                <!-- الطبقة 4 -->
+                                <div class="osi-layer" data-aos="fade-left" data-aos-delay="300">
+                                    <div class="osi-layer-header">
+                                        <div class="osi-layer-number">4</div>
+                                        <div class="osi-layer-name">طبقة النقل (Transport)</div>
+                                    </div>
+                                    <p class="osi-layer-desc">تضمن نقل البيانات بشكل موثوق (TCP) أو غير موثوق (UDP). هجمات مثل Flood Attacks و Port Scanning تستهدف هذه الطبقة. الحماية تشمل جدران النارية، rate limiting، وتعطيل المنافذ غير الضرورية. بروتوكولات TCP و UDP تعمل هنا.</p>
+                                </div>
+                                
+                                <!-- الطبقة 3 -->
+                                <div class="osi-layer" data-aos="fade-left" data-aos-delay="400">
+                                    <div class="osi-layer-header">
+                                        <div class="osi-layer-number">3</div>
+                                        <div class="osi-layer-name">طبقة الشبكة (Network)</div>
+                                    </div>
+                                    <p class="osi-layer-desc">مسؤولة عن توجيه البيانات عبر الشبكات باستخدام عناوين IP. هجمات مثل IP Spoofing و DDoS تستهدف هذه الطبقة. أجهزة الراوتر تعمل هنا. الحماية تشمل تصفية العناوين المزيفة، استخدام Access Control Lists (ACLs)، وتقنيات منع DDoS.</p>
+                                </div>
+                                
+                                <!-- الطبقة 2 -->
+                                <div class="osi-layer" data-aos="fade-left" data-aos-delay="500">
+                                    <div class="osi-layer-header">
+                                        <div class="osi-layer-number">2</div>
+                                        <div class="osi-layer-name">طبقة وصلة البيانات (Data Link)</div>
+                                    </div>
+                                    <p class="osi-layer-desc">تضمن نقل البيانات بين الأجهزة المتصلة مباشرة (نفس الشبكة المحلية) باستخدام عناوين MAC. هجمات مثل ARP Poisoning و MAC Flooding تستهدف هذه الطبقة. السويتشات تعمل هنا. الحماية تشمل تقنيات مثل Port Security و DHCP Snooping.</p>
+                                </div>
+                                
+                                <!-- الطبقة 1 -->
+                                <div class="osi-layer" data-aos="fade-left" data-aos-delay="600">
+                                    <div class="osi-layer-header">
+                                        <div class="osi-layer-number">1</div>
+                                        <div class="osi-layer-name">طبقة الفيزيائية (Physical)</div>
+                                    </div>
+                                    <p class="osi-layer-desc">مسؤولة عن نقل البتات عبر الوسيط المادي (كابلات، ألياف بصرية، لاسلكي). هجمات مثل Wiretapping و Jamming تستهدف هذه الطبقة. الحماية تشمل تأمين الغرف التي تحتوي على أجهزة الشبكة، استخدام كابلات محمية، ومراقبة الترددات اللاسلكية.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="network-video animate-pulse">
+                                <iframe src="https://www.youtube.com/embed/0y6FtKsg6J4" title="شرح نموذج OSI للأمن السيبراني" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                            </div>
+                            
+                            <h3>جدول يلخص طبقات OSI وهجماتها الأمنية:</h3>
+                            <div class="table-responsive">
+                                <table class="network-table">
+                                    <thead>
+                                        <tr>
+                                            <th>الطبقة</th>
+                                            <th>الاسم</th>
+                                            <th>التهديدات الأمنية</th>
+                                            <th>إجراءات الحماية</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>7</td>
+                                            <td>التطبيقات</td>
+                                            <td>حقن SQL، XSS، التصيد</td>
+                                            <td>WAF، فحص المدخلات، HTTPS</td>
+                                        </tr>
+                                        <tr>
+                                            <td>6</td>
+                                            <td>العرض</td>
+                                            <td>ضعف التشفير، هجمات Downgrade</td>
+                                            <td>TLS 1.3، تعطيل البروتوكولات القديمة</td>
+                                        </tr>
+                                        <tr>
+                                            <td>5</td>
+                                            <td>الجلسة</td>
+                                            <td>اختطاف الجلسات، Session Fixation</td>
+                                            <td>Tokens آمنة، تقييد مدة الجلسات</td>
+                                        </tr>
+                                        <tr>
+                                            <td>4</td>
+                                            <td>النقل</td>
+                                            <td>هجمات Flood، Port Scanning</td>
+                                            <td>جدران النارية، Rate Limiting</td>
+                                        </tr>
+                                        <tr>
+                                            <td>3</td>
+                                            <td>الشبكة</td>
+                                            <td>IP Spoofing، هجمات DDoS</td>
+                                            <td>ACLs، تصفية العناوين المزيفة</td>
+                                        </tr>
+                                        <tr>
+                                            <td>2</td>
+                                            <td>وصلة البيانات</td>
+                                            <td>ARP Poisoning، MAC Flooding</td>
+                                            <td>Port Security، DHCP Snooping</td>
+                                        </tr>
+                                        <tr>
+                                            <td>1</td>
+                                            <td>الفيزيائية</td>
+                                            <td>التنصت، التشويش</td>
+                                            <td>تأمين الغرف، كابلات محمية</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            
+                            <div class="network-card">
+                                <h3 class="network-card-title"><i class="fas fa-lightbulb"></i> كيف يستفيد خبير الأمن السيبراني من نموذج OSI؟</h3>
+                                <p>فهم نموذج OSI يمنحك رؤية منهجية للشبكة تساعد في:</p>
+                                <ol>
+                                    <li><strong>تحليل الهجمات:</strong> تحديد أي طبقة يتم استغلالها في الهجوم</li>
+                                    <li><strong>تصميم الدفاعات:</strong> تطبيق إجراءات حماية متعددة الطبقات (Defense in Depth)</li>
+                                    <li><strong>استكشاف الأخطاء:</strong> عزل المشكلات الشبكية بشكل منهجي</li>
+                                    <li><strong>تقييم المخاطر:</strong> تحليل نقاط الضعف في كل طبقة</li>
+                                    <li><strong>التواصل الفني:</strong> استخدام مصطلحات موحدة مع فرق الشبكات والأمن</li>
+                                </ol>
+                            </div>
+                        </div>
+                        
+                        <!-- التنقل بين الدروس -->
+                        <div class="network-actions">
+                            <a href="#" class="btn btn-network btn-prev"><i class="fas fa-arrow-right"></i> الدرس السابق</a>
+                            <a href="#" class="btn btn-network btn-next">الدرس التالي <i class="fas fa-arrow-left"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Floating Action Button -->
+    <button class="fab animate__animated animate__fadeInUp animate__delay-3s" data-bs-toggle="tooltip" data-bs-placement="left" title="احصل على مساعدة">
+        <i class="fas fa-question"></i>
+    </button>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Tajawal Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+    <!-- AOS Animation -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // Initialize AOS animation
+        AOS.init({
+            duration: 800,
+            easing: 'ease-in-out',
+            once: true
+        });
+        
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+        
+        // Initialize tooltips
+        var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+        var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+            return new bootstrap.Tooltip(tooltipTriggerEl);
+        });
+        
+        // تنشيط عناصر القائمة الجانبية عند النقر
+        document.querySelectorAll('.sidebar-menu a').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                document.querySelectorAll('.sidebar-menu a').forEach(item => {
+                    item.classList.remove('active');
+                });
+                this.classList.add('active');
+                
+                // Scroll to section smoothly
+                const targetId = this.getAttribute('href');
+                if(targetId && targetId !== '#') {
+                    document.querySelector(targetId).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Simulate progress increase for demo
+        setTimeout(() => {
+            const progressBar = document.querySelector('.progress-bar');
+            if(progressBar.getAttribute('aria-valuenow') === '25') {
+                progressBar.style.width = '45%';
+                progressBar.setAttribute('aria-valuenow', '45');
+            }
+        }, 2000);
+    </script>
+</body>
+</html>

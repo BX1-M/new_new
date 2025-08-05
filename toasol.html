@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تواصل معنا</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --facebook: #1876f2b9;
+            --twitter: #1da0f2f3;
+            --instagram: #e4405f;
+            --youtube: #9e060696;
+            --linkedin: #073e76b1;
+            --whatsapp: #25d365f4;
+            --tiktok: #000000;
+            --snapchat: #fffb00;
+            --pinterest: #e60023d9;
+            --telegram: #0088cc;
+            --reddit: #ff4400bb;
+            --discord: #5865f2;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .contact-container {
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 800px;
+            padding: 50px;
+            text-align: center;
+            animation: fadeIn 0.8s ease-out;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .contact-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 10px;
+            background: linear-gradient(90deg, 
+                #1876f288, #1da0f296, #e4405ebd, #ff0000a7, #0a66c2b6, 
+                #02692892, #00000059, #959203a3, #e60023a6, #0088cc7a, 
+                #ff4400b3, #5865f285);
+        }
+        
+        .contact-header {
+            margin-bottom: 40px;
+        }
+        
+        .contact-header h1 {
+            color: #333;
+            font-size: 36px;
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .contact-header h1::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            right: 0;
+            width: 70px;
+            height: 4px;
+            background: linear-gradient(to right, #667eea, #764ba2);
+            border-radius: 2px;
+        }
+        
+        .contact-header p {
+            color: #666;
+            font-size: 16px;
+            line-height: 1.6;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .contact-content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            justify-content: center;
+        }
+        
+        .contact-form {
+            flex: 1;
+            min-width: 300px;
+            text-align: right;
+        }
+        
+        .input-group {
+            margin-bottom: 20px;
+        }
+        
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #555;
+            font-weight: 600;
+            text-align: right;
+        }
+        
+        .input-group input,
+        .input-group textarea {
+            width: 100%;
+            padding: 14px 20px;
+            border: 2px solid #eee;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: all 0.3s;
+            background-color: #f9f9f9;
+        }
+        
+        .input-group textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+        
+        .input-group input:focus,
+        .input-group textarea:focus {
+            border-color: #667eea;
+            outline: none;
+            background-color: #fff;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.1);
+        }
+        
+        .submit-btn {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(to right, #667eea, #764ba2);
+            border: none;
+            border-radius: 10px;
+            color: white;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 10px;
+        }
+        
+        .submit-btn:hover {
+            background: linear-gradient(to right, #5a6fd1, #6a4298);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        .social-media {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .social-title {
+            color: #444;
+            font-size: 22px;
+            margin-bottom: 25px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .social-title::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            right: 0;
+            width: 50px;
+            height: 3px;
+            background: linear-gradient(to right, #667eea, #764ba2);
+            border-radius: 2px;
+        }
+        
+        .social-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(70px, 1fr));
+            gap: 15px;
+            margin-top: 30px;
+        }
+        
+        .social-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 15px 10px;
+            border-radius: 10px;
+            background-color: #f9f9f9;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+            color: #555;
+            text-decoration: none;
+        }
+        
+        .social-item:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            color: white;
+        }
+        
+        .social-item i {
+            font-size: 28px;
+            margin-bottom: 8px;
+            transition: all 0.3s;
+        }
+        
+        .social-item span {
+            font-size: 12px;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+        
+        /* Social Media Colors on Hover */
+        .social-item.facebook:hover { background-color: var(--facebook); }
+        .social-item.twitter:hover { background-color: var(--twitter); }
+        .social-item.instagram:hover { 
+            background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%);
+        }
+        .social-item.youtube:hover { background-color: var(--youtube); }
+        .social-item.linkedin:hover { background-color: var(--linkedin); }
+        .social-item.whatsapp:hover { background-color: var(--whatsapp); }
+        .social-item.tiktok:hover { background-color: var(--tiktok); }
+        .social-item.snapchat:hover { background-color: var(--snapchat); color: #000; }
+        .social-item.pinterest:hover { background-color: var(--pinterest); }
+        .social-item.telegram:hover { background-color: var(--telegram); }
+        .social-item.reddit:hover { background-color: var(--reddit); }
+        .social-item.discord:hover { background-color: var(--discord); }
+        
+        /* Social Media Default Colors */
+        .social-item.facebook i { color: var(--facebook); }
+        .social-item.twitter i { color: var(--twitter); }
+        .social-item.instagram i { 
+            background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .social-item.youtube i { color: var(--youtube); }
+        .social-item.linkedin i { color: var(--linkedin); }
+        .social-item.whatsapp i { color: var(--whatsapp); }
+        .social-item.tiktok i { color: var(--tiktok); }
+        .social-item.snapchat i { color: var(--snapchat); }
+        .social-item.pinterest i { color: var(--pinterest); }
+        .social-item.telegram i { color: var(--telegram); }
+        .social-item.reddit i { color: var(--reddit); }
+        .social-item.discord i { color: var(--discord); }
+        
+        .contact-info {
+            margin-top: 40px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+        }
+        
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background-color: #f9f9f9;
+            padding: 15px 25px;
+            border-radius: 10px;
+            transition: all 0.3s;
+        }
+        
+        .info-item:hover {
+            background-color: #fff;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+        }
+        
+        .info-item i {
+            font-size: 24px;
+            color: #667eea;
+        }
+        
+        .info-text h3 {
+            color: #444;
+            font-size: 16px;
+            margin-bottom: 5px;
+        }
+        
+        .info-text p {
+            color: #666;
+            font-size: 14px;
+        }
+        
+        @media (max-width: 768px) {
+            .contact-container {
+                padding: 30px 20px;
+            }
+            
+            .contact-header h1 {
+                font-size: 28px;
+            }
+            
+            .social-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .social-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .info-item {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="contact-container">
+        <div class="contact-header">
+            <h1>تواصل معنا</h1>
+            <p>يسعدنا تواصلك معنا في أي وقت، فريق الدعم لدينا جاهز للإجابة على جميع استفساراتك واقتراحاتك</p>
+        </div>
+        
+        <div class="contact-content">
+            <div class="contact-form">
+                <form>
+                    <div class="input-group">
+                        <label for="name">الاسم الكامل</label>
+                        <input type="text" id="name" placeholder="أدخل اسمك الكامل">
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="email">البريد الإلكتروني</label>
+                        <input type="email" id="email" placeholder="أدخل بريدك الإلكتروني">
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="subject">الموضوع</label>
+                        <input type="text" id="subject" placeholder="موضوع الرسالة">
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="message">الرسالة</label>
+                        <textarea id="message" placeholder="أدخل رسالتك هنا..."></textarea>
+                    </div>
+                    
+                    <button type="submit" class="submit-btn">إرسال الرسالة</button>
+                </form>
+            </div>
+            
+            <div class="social-media">
+                <h2 class="social-title">تابعنا على وسائل التواصل</h2>
+                
+                <div class="social-grid">
+                    <a href="#" class="social-item facebook">
+                        <i class="fab fa-facebook-f"></i>
+                        <span>فيسبوك</span>
+                    </a>
+                    
+                    <a href="#" class="social-item twitter">
+                        <i class="fab fa-twitter"></i>
+                        <span>تويتر</span>
+                    </a>
+                    
+                    <a href="#" class="social-item instagram">
+                        <i class="fab fa-instagram"></i>
+                        <span>إنستغرام</span>
+                    </a>
+                    
+                    <a href="#" class="social-item youtube">
+                        <i class="fab fa-youtube"></i>
+                        <span>يوتيوب</span>
+                    </a>
+                    
+                    <a href="#" class="social-item linkedin">
+                        <i class="fab fa-linkedin-in"></i>
+                        <span>لينكدإن</span>
+                    </a>
+                    
+                    <a href="#" class="social-item whatsapp">
+                        <i class="fab fa-whatsapp"></i>
+                        <span>واتساب</span>
+                    </a>
+                    
+                    <a href="#" class="social-item tiktok">
+                        <i class="fab fa-tiktok"></i>
+                        <span>تيك توك</span>
+                    </a>
+                    
+                    <a href="#" class="social-item snapchat">
+                        <i class="fab fa-snapchat-ghost"></i>
+                        <span>سناب شات</span>
+                    </a>
+                    
+                    <a href="#" class="social-item pinterest">
+                        <i class="fab fa-pinterest-p"></i>
+                        <span>بينتريست</span>
+                    </a>
+                    
+                    <a href="#" class="social-item telegram">
+                        <i class="fab fa-telegram-plane"></i>
+                        <span>تيليجرام</span>
+                    </a>
+                    
+                    <a href="#" class="social-item reddit">
+                        <i class="fab fa-reddit-alien"></i>
+                        <span>ريديت</span>
+                    </a>
+                    
+                    <a href="#" class="social-item discord">
+                        <i class="fab fa-discord"></i>
+                        <span>ديسكورد</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="contact-info">
+            <div class="info-item">
+                <i class="fas fa-phone-alt"></i>
+                <div class="info-text">
+                    <h3>الهاتف</h3>
+                    <p>+967738679859</p>
+                </div>
+            </div>
+            
+            <div class="info-item">
+                <i class="fas fa-envelope"></i>
+                <div class="info-text">
+                    <h3>البريد الإلكتروني</h3>
+                    <p>info@example.com</p>
+                </div>
+            </div>
+            
+            <div class="info-item">
+                <i class="fas fa-map-marker-alt"></i>
+                <div class="info-text">
+                    <h3>العنوان</h3>
+                    <p>صنعاء, اليمن</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
